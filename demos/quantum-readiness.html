@@ -1,0 +1,680 @@
+<title>Quantum + AI Readiness Assessment</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=DM+Sans:opsz,wght@9..40,400;9..40,500&display=swap">
+
+<style>
+:root {
+  --bg:#07090F; --bg-s:#0D1117; --bg-e:#0F1823;
+  --fg:#F0F4F8; --fg-2:#D8E2EA; --fg-3:#B4C2CC;
+  --accent:#8B5CF6; --accent-dim:rgba(139,92,246,.09); --accent-mid:rgba(139,92,246,.18);
+  --border:rgba(255,255,255,.07); --border-hi:rgba(139,92,246,.28);
+  --good:#00D4A0; --warn:#F5A623; --danger:#FF5F57;
+  --good-dim:rgba(0,212,160,.10); --warn-dim:rgba(245,166,35,.10); --danger-dim:rgba(255,95,87,.10);
+  --r:8px; --r-lg:12px;
+  --font-d:'Space Grotesk',system-ui,sans-serif;
+  --font-b:'DM Sans',system-ui,sans-serif;
+  --font-m:'JetBrains Mono','Fira Code',monospace;
+  color-scheme:dark;
+}
+@media (prefers-color-scheme:light){:root:not([data-theme="dark"]){
+  --bg:#F4F7FA;--bg-s:#FFF;--bg-e:#EEF2F6;--fg:#0D1117;--fg-2:#4A5568;--fg-3:#9BA8B4;
+  --border:rgba(0,0,0,.09);--border-hi:rgba(100,60,220,.35);
+  --accent-dim:rgba(100,60,220,.07);--accent-mid:rgba(100,60,220,.14);color-scheme:light;
+}}
+:root[data-theme="light"]{
+  --bg:#F4F7FA;--bg-s:#FFF;--bg-e:#EEF2F6;--fg:#0D1117;--fg-2:#4A5568;--fg-3:#9BA8B4;
+  --border:rgba(0,0,0,.09);--border-hi:rgba(100,60,220,.35);
+  --accent-dim:rgba(100,60,220,.07);--accent-mid:rgba(100,60,220,.14);color-scheme:light;
+}
+*,*::before,*::after{box-sizing:border-box}
+body{
+  background:var(--bg);color:var(--fg);font-family:var(--font-b);font-size:14px;line-height:1.6;margin:0;
+  padding-left:max(16px,env(safe-area-inset-left,0px));
+  padding-right:max(16px,env(safe-area-inset-right,0px));
+  padding-block:0;
+}
+
+.header{display:flex;align-items:center;justify-content:space-between;padding-block:18px;border-bottom:1px solid var(--border);margin-bottom:28px;}
+.header-left{display:flex;align-items:center;gap:12px;}
+.vp-mark{width:32px;height:32px;border-radius:7px;background:var(--accent-dim);border:1px solid var(--border-hi);display:grid;place-items:center;font-family:var(--font-d);font-size:11px;font-weight:700;color:var(--accent);letter-spacing:.04em;}
+.header-title{font-family:var(--font-d);font-size:15px;font-weight:600;}
+.header-sub{font-size:12px;color:var(--fg-3);margin-top:1px;}
+.header-badge{font-family:var(--font-d);font-size:11px;font-weight:500;color:var(--accent);background:var(--accent-dim);border:1px solid var(--border-hi);border-radius:20px;padding:3px 10px;}
+
+.selector-label{font-family:var(--font-d);font-size:11px;font-weight:600;letter-spacing:.10em;color:var(--fg-3);text-transform:uppercase;margin-bottom:10px;}
+.scenario-cards{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-bottom:20px;}
+@media(max-width:760px){.scenario-cards{grid-template-columns:repeat(2,1fr);}}
+@media(max-width:460px){.scenario-cards{grid-template-columns:1fr;}}
+.sc-card{background:var(--bg-s);border:1px solid var(--border);border-radius:var(--r-lg);padding:13px 15px;cursor:pointer;transition:border-color .18s,background .18s;user-select:none;}
+.sc-card:hover{border-color:rgba(139,92,246,.22);}
+.sc-card.selected{border-color:var(--accent);background:var(--accent-dim);}
+.sc-card.decline-card:hover{border-color:rgba(255,95,87,.25);}
+.sc-card.decline-card.selected{border-color:var(--danger);background:var(--danger-dim);}
+.sc-industry{font-family:var(--font-d);font-size:10px;font-weight:600;letter-spacing:.08em;color:var(--accent);text-transform:uppercase;margin-bottom:3px;}
+.sc-card.decline-card .sc-industry{color:var(--danger);}
+.sc-name{font-family:var(--font-d);font-size:13px;font-weight:600;color:var(--fg);}
+.sc-ask{font-size:11px;color:var(--fg-3);margin-top:5px;line-height:1.4;font-style:italic;}
+.sc-metric{font-size:11px;font-weight:600;color:var(--good);margin-top:7px;padding-top:7px;border-top:1px solid var(--border);}
+.sc-card.decline-card .sc-metric{color:var(--danger);}
+
+.run-row{display:flex;align-items:center;gap:12px;margin-bottom:28px;flex-wrap:wrap;}
+.run-btn{font-family:var(--font-d);font-size:13px;font-weight:600;background:var(--accent);color:#fff;border:none;border-radius:var(--r);padding:10px 22px;cursor:pointer;transition:opacity .15s;display:flex;align-items:center;gap:7px;}
+.run-btn:hover{opacity:.88;}
+.run-btn:disabled{opacity:.45;cursor:default;}
+.reset-btn{font-family:var(--font-d);font-size:12px;font-weight:500;background:none;border:1px solid var(--border);color:var(--fg-2);border-radius:var(--r);padding:9px 16px;cursor:pointer;transition:border-color .15s,color .15s;}
+.reset-btn:hover{border-color:var(--accent);color:var(--fg);}
+.run-hint{font-size:12px;color:var(--fg-3);}
+
+.main-cols{display:grid;grid-template-columns:1fr 1.55fr;gap:16px;align-items:start;}
+@media(max-width:720px){.main-cols{grid-template-columns:1fr;}}
+
+.panel{background:var(--bg-s);border:1px solid var(--border);border-radius:var(--r-lg);overflow:hidden;}
+.panel-header{display:flex;align-items:center;gap:8px;padding:12px 16px;border-bottom:1px solid var(--border);background:var(--bg-e);}
+.panel-dots{display:flex;gap:5px;}
+.pdot{width:9px;height:9px;border-radius:50%;}
+.panel-title{font-family:var(--font-m);font-size:11px;color:var(--fg-3);margin-left:6px;}
+
+.log-body{padding:14px 16px;min-height:300px;font-family:var(--font-m);font-size:12px;line-height:1.75;overflow-y:auto;max-height:520px;}
+.log-line{margin-bottom:1px;display:flex;align-items:baseline;gap:8px;animation:faderow .22s ease both;}
+@keyframes faderow{from{opacity:0;transform:translateY(3px)}to{opacity:1;transform:none}}
+.log-ts{color:var(--fg-3);min-width:54px;font-size:11px;flex-shrink:0;}
+.log-system .log-text{color:var(--fg-3);}
+.log-scan .log-text{color:var(--fg-2);}
+.log-result .log-text{color:var(--accent);}
+.log-finding .log-text{color:#E8D87A;}
+.log-approved .log-text{color:var(--good);font-weight:600;}
+.log-warn .log-text{color:var(--warn);}
+.log-idle{color:var(--fg-3);padding:28px 0;text-align:center;}
+
+.gate-card{margin:14px 0 2px;border:1px solid var(--warn);border-radius:var(--r);padding:14px 16px;background:var(--warn-dim);animation:faderow .3s ease both;}
+.gate-title{font-family:var(--font-d);font-size:12px;font-weight:700;color:var(--warn);display:flex;align-items:center;gap:7px;margin-bottom:8px;}
+.gate-body{font-size:12px;color:var(--fg-2);line-height:1.55;margin-bottom:12px;}
+.gate-proposed{background:var(--bg-e);border:1px solid var(--border);border-radius:6px;padding:10px 12px;margin:10px 0 14px;font-size:11px;}
+.gate-prop-title{color:var(--fg-3);font-weight:600;letter-spacing:.06em;text-transform:uppercase;font-size:10px;margin-bottom:7px;}
+.gate-task{display:flex;gap:8px;align-items:flex-start;margin-bottom:5px;color:var(--fg-2);}
+.gate-task:last-child{margin-bottom:0;}
+.gate-task-num{color:var(--warn);font-weight:700;flex-shrink:0;}
+.gate-actions{display:flex;gap:8px;flex-wrap:wrap;}
+.gate-approve{font-family:var(--font-d);font-size:12px;font-weight:600;background:var(--warn);color:#07090F;border:none;border-radius:6px;padding:7px 14px;cursor:pointer;transition:opacity .15s;}
+.gate-approve:hover{opacity:.88;}
+.gate-review-btn{font-family:var(--font-d);font-size:12px;font-weight:500;background:none;border:1px solid var(--warn);color:var(--warn);border-radius:6px;padding:7px 14px;cursor:pointer;}
+
+.score-body{padding:20px;}
+.score-idle{color:var(--fg-3);padding:36px 0;text-align:center;font-size:13px;}
+.score-waiting{color:var(--fg-3);padding:36px 0;text-align:center;font-size:12px;font-family:var(--font-m);display:flex;flex-direction:column;align-items:center;gap:10px;}
+.spinner{width:20px;height:20px;border:2px solid var(--border);border-top-color:var(--accent);border-radius:50%;animation:spin .7s linear infinite;}
+@keyframes spin{to{transform:rotate(360deg)}}
+
+.narrative-block{padding:14px 16px;background:var(--bg-e);border:1px solid var(--border);border-radius:var(--r);margin-bottom:18px;font-size:13px;line-height:1.65;color:var(--fg-2);opacity:0;transition:opacity .4s;}
+.narrative-block.visible{opacity:1;}
+.narrative-label{font-family:var(--font-d);font-size:10px;font-weight:600;letter-spacing:.09em;color:var(--accent);text-transform:uppercase;margin-bottom:6px;}
+.narrative-block.pause-narrative{border-color:rgba(255,95,87,.25);background:var(--danger-dim);}
+.narrative-block.pause-narrative .narrative-label{color:var(--danger);}
+
+.overall-row{display:flex;align-items:center;gap:20px;padding-bottom:16px;margin-bottom:16px;border-bottom:1px solid var(--border);opacity:0;transition:opacity .4s;}
+.overall-row.visible{opacity:1;}
+.score-big{font-family:var(--font-d);font-size:52px;font-weight:700;color:var(--accent);line-height:1;letter-spacing:-.03em;font-variant-numeric:tabular-nums;min-width:80px;}
+.score-big.danger{color:var(--danger);}
+.score-label-sm{font-size:11px;color:var(--fg-3);letter-spacing:.06em;text-transform:uppercase;margin-bottom:5px;}
+.status-badge{display:inline-block;font-family:var(--font-d);font-size:12px;font-weight:600;border-radius:20px;padding:4px 12px;}
+.status-ready{background:var(--good-dim);color:var(--good);border:1px solid rgba(0,212,160,.22);}
+.status-conditional{background:var(--warn-dim);color:var(--warn);border:1px solid rgba(245,166,35,.22);}
+.status-pause{background:var(--danger-dim);color:var(--danger);border:1px solid rgba(255,95,87,.22);}
+.score-company{font-family:var(--font-d);font-size:13px;font-weight:500;color:var(--fg);margin-bottom:2px;}
+.score-usecase{font-size:12px;color:var(--fg-2);}
+
+.dims-label{font-family:var(--font-d);font-size:10px;font-weight:600;letter-spacing:.09em;color:var(--fg-3);text-transform:uppercase;margin-bottom:11px;}
+.dim-row{margin-bottom:11px;opacity:0;transform:translateY(5px);transition:opacity .3s,transform .3s;}
+.dim-row.visible{opacity:1;transform:none;}
+.dim-top{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:5px;}
+.dim-name{font-size:12px;font-weight:500;color:var(--fg);}
+.dim-weight{font-size:10px;color:var(--fg-3);margin-left:4px;}
+.dim-score-num{font-family:var(--font-m);font-size:12px;color:var(--fg-2);}
+.bar-track{height:5px;background:var(--border);border-radius:3px;overflow:hidden;}
+.bar-fill{height:100%;border-radius:3px;width:0;transition:width .6s cubic-bezier(0.16,1,0.3,1);}
+.bar-good{background:var(--good);}
+.bar-warn{background:var(--warn);}
+.bar-danger{background:var(--danger);}
+.dim-note{font-size:11px;color:var(--fg-3);margin-top:4px;line-height:1.4;}
+
+.blockers-section{margin-top:20px;opacity:0;transition:opacity .4s .2s;}
+.blockers-section.visible{opacity:1;}
+.section-title-sm{font-family:var(--font-d);font-size:10px;font-weight:600;letter-spacing:.09em;color:var(--fg-3);text-transform:uppercase;margin-bottom:9px;}
+.blocker-item{display:flex;gap:10px;align-items:flex-start;padding:9px 12px;background:var(--danger-dim);border:1px solid rgba(255,95,87,.14);border-radius:var(--r);margin-bottom:6px;font-size:12px;color:var(--fg-2);line-height:1.5;}
+.blocker-dot{width:6px;height:6px;border-radius:50%;background:var(--danger);flex-shrink:0;margin-top:5px;}
+
+.actions-section{margin-top:18px;opacity:0;transition:opacity .4s .4s;}
+.actions-section.visible{opacity:1;}
+.action-row{display:flex;gap:10px;align-items:flex-start;padding:9px 12px 9px 0;border-bottom:1px solid var(--border);font-size:12px;}
+.action-row:last-child{border-bottom:none;}
+.action-week{font-family:var(--font-d);font-size:11px;font-weight:600;color:var(--accent);min-width:72px;flex-shrink:0;padding-top:1px;}
+.actions-section.path .action-week{color:var(--warn);}
+.action-text{color:var(--fg-2);line-height:1.5;}
+.action-owner{font-family:var(--font-d);font-size:10px;font-weight:700;letter-spacing:.06em;border-radius:4px;padding:2px 7px;flex-shrink:0;margin-top:2px;border:1px solid;}
+.action-owner.vp{color:var(--accent);background:var(--accent-dim);border-color:var(--border-hi);}
+.action-owner.customer{color:var(--warn);background:var(--warn-dim);border-color:rgba(245,166,35,.22);}
+.action-legend{display:flex;gap:10px;margin-bottom:10px;align-items:center;font-size:11px;color:var(--fg-3);}
+.action-legend-item{display:flex;align-items:center;gap:5px;}
+
+.pause-banner{background:var(--danger-dim);border:1px solid rgba(255,95,87,.30);border-radius:var(--r);padding:16px;margin-bottom:18px;opacity:0;transition:opacity .4s;}
+.pause-banner.visible{opacity:1;}
+.pause-banner-title{font-family:var(--font-d);font-size:14px;font-weight:700;color:var(--danger);display:flex;align-items:center;gap:8px;margin-bottom:6px;}
+.pause-banner-body{font-size:12px;color:var(--fg-2);line-height:1.6;}
+
+.stats-strip{display:flex;align-items:center;gap:0;background:var(--bg-e);border:1px solid var(--border);border-radius:var(--r-lg);margin-bottom:28px;overflow:hidden;}
+.stat-item{flex:1;padding:14px 20px;display:flex;flex-direction:column;gap:3px;}
+.stat-item+.stat-item{border-left:1px solid var(--border);}
+.stat-num{font-family:var(--font-d);font-size:22px;font-weight:700;color:var(--accent);letter-spacing:-.02em;font-variant-numeric:tabular-nums;}
+.stat-desc{font-size:11px;color:var(--fg-3);line-height:1.4;}
+.stat-src{font-size:10px;color:var(--fg-3);opacity:.6;margin-top:1px;}
+@media(max-width:600px){.stats-strip{flex-direction:column;}.stat-item+.stat-item{border-left:none;border-top:1px solid var(--border);}}
+
+.outcome-block{background:var(--bg-e);border:1px solid var(--border);border-radius:var(--r);padding:14px 16px;margin-bottom:18px;opacity:0;transition:opacity .4s;}
+.outcome-block.visible{opacity:1;}
+.outcome-label{font-family:var(--font-d);font-size:10px;font-weight:600;letter-spacing:.09em;color:var(--fg-3);text-transform:uppercase;margin-bottom:12px;}
+.outcome-row{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;}
+@media(max-width:500px){.outcome-row{grid-template-columns:1fr 1fr;}}
+.outcome-num{font-family:var(--font-d);font-size:20px;font-weight:700;color:var(--accent);letter-spacing:-.02em;font-variant-numeric:tabular-nums;line-height:1.1;}
+.outcome-num.red{color:var(--danger);}
+.outcome-num.warn{color:var(--warn);}
+.outcome-desc{font-size:11px;color:var(--fg-3);margin-top:3px;line-height:1.4;}
+
+.footer{margin-top:32px;padding-block:20px;border-top:1px solid var(--border);display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px;}
+.footer-left{font-size:11px;color:var(--fg-3);}
+.footer-right{font-size:11px;color:var(--fg-3);}
+.footer-accent{color:var(--accent);}
+</style>
+
+<!-- HEADER -->
+<div class="header">
+  <div class="header-left">
+    <div class="vp-mark">VP</div>
+    <div>
+      <div class="header-title">Quantum + AI Readiness Assessment</div>
+      <div class="header-sub">Velvet Protocol · Forward Deployment Intelligence</div>
+    </div>
+  </div>
+  <div class="header-badge">v1.0 · Quantum + AI</div>
+</div>
+
+<!-- STAKES BANNER -->
+<div class="stats-strip">
+  <div class="stat-item">
+    <div class="stat-num">50%</div>
+    <div class="stat-desc">of "quantum ready" programs are targeting the wrong problem class for current QPU capabilities</div>
+    <div class="stat-src">WEF Quantum Economy Network, 2025</div>
+  </div>
+  <div class="stat-item">
+    <div class="stat-num">NOW</div>
+    <div class="stat-desc">harvest-now-decrypt-later attacks are active — data encrypted today is a future quantum target</div>
+    <div class="stat-src">CISA Post-Quantum Cryptography Initiative, 2024</div>
+  </div>
+  <div class="stat-item">
+    <div class="stat-num">$1.3T</div>
+    <div class="stat-desc">projected quantum computing market by 2035 — most enterprise value is in the next 5 years</div>
+    <div class="stat-src">WEF Top 10 Emerging Technologies, 2026</div>
+  </div>
+</div>
+
+<!-- SCENARIO SELECTOR -->
+<div class="selector-label">Select customer scenario</div>
+<div class="scenario-cards" id="scenarioCards">
+  <div class="sc-card" data-id="finance" onclick="selectScenario('finance')">
+    <div class="sc-industry">Financial Services · 8,200-person asset manager</div>
+    <div class="sc-name">QuantEdge Capital</div>
+    <div class="sc-ask">"We manage 4,000 assets. Classical solvers are hitting their ceiling. We want quantum for real-time portfolio rebalancing before our competitors get there."</div>
+    <div class="sc-metric">If it works: 12–18% Sharpe ratio improvement — ~$340M AUM upside</div>
+  </div>
+  <div class="sc-card" data-id="pharma" onclick="selectScenario('pharma')">
+    <div class="sc-industry">Life Sciences · 3,200-person pharma research org</div>
+    <div class="sc-name">NovaBio Research</div>
+    <div class="sc-ask">"Protein folding simulations take 6–8 weeks per compound. We want quantum to cut that to days and accelerate our drug discovery pipeline."</div>
+    <div class="sc-metric">If it works: 70% faster compound screening — $400M+ per drug cycle</div>
+  </div>
+  <div class="sc-card" data-id="energy" onclick="selectScenario('energy')">
+    <div class="sc-industry">Energy &amp; Utilities · 11,400-person grid operator</div>
+    <div class="sc-name">GridPulse Energy</div>
+    <div class="sc-ask">"We manage a 2,400-node grid. Classical optimization takes 45 minutes. We need sub-minute for real-time dispatch decisions."</div>
+    <div class="sc-metric">If it works: $80–120M/yr grid efficiency + 12% curtailment reduction</div>
+  </div>
+  <div class="sc-card decline-card" data-id="logistics" onclick="selectScenario('logistics')">
+    <div class="sc-industry">Logistics &amp; Transport · 2,800-person freight carrier</div>
+    <div class="sc-name">Nexus Freight</div>
+    <div class="sc-ask">"We have 50,000 delivery nodes and 3,000 vehicles. Classical solvers can't get within 10% of optimal. We want quantum to solve it."</div>
+    <div class="sc-metric">Not the right time — 50K-node VRP is 15–20 years from quantum tractability</div>
+  </div>
+</div>
+
+<!-- RUN ROW -->
+<div class="run-row">
+  <button class="run-btn" id="runBtn" onclick="runAssessment()" disabled>
+    <svg width="12" height="12" viewBox="0 0 12 12" fill="currentColor"><path d="M3 2l7 4-7 4V2z"/></svg>
+    Run Assessment
+  </button>
+  <button class="reset-btn" id="resetBtn" onclick="resetAll()" hidden>New Assessment</button>
+  <span class="run-hint" id="runHint">Select a scenario to begin</span>
+</div>
+
+<!-- MAIN TWO COLUMNS -->
+<div class="main-cols">
+  <div class="panel">
+    <div class="panel-header">
+      <div class="panel-dots">
+        <div class="pdot" style="background:#FF5F57"></div>
+        <div class="pdot" style="background:#FFBD2E"></div>
+        <div class="pdot" style="background:#28CA41"></div>
+      </div>
+      <div class="panel-title">velvet-protocol / quantum-agent · discovery v1.0</div>
+    </div>
+    <div class="log-body" id="logBody">
+      <div class="log-idle" id="logIdle">Select a scenario and run to see the agent work</div>
+    </div>
+  </div>
+
+  <div class="panel">
+    <div class="panel-header">
+      <div class="panel-dots">
+        <div class="pdot" style="background:#FF5F57"></div>
+        <div class="pdot" style="background:#FFBD2E"></div>
+        <div class="pdot" style="background:#28CA41"></div>
+      </div>
+      <div class="panel-title">quantum-scorecard · output</div>
+    </div>
+    <div class="score-body" id="scoreBody">
+      <div class="score-idle" id="scoreIdle">Assessment output will appear here</div>
+    </div>
+  </div>
+</div>
+
+<!-- FOOTER -->
+<div class="footer">
+  <div class="footer-left">Velvet Protocol · <span class="footer-accent">prajremulkar.github.io</span></div>
+  <div class="footer-right">Signal sources: WEF Quantum Economy Network · CISA PQC Initiative · IBM Quantum roadmap · Synthetic demo — not connected to live APIs</div>
+</div>
+
+<script>
+const SCENARIOS = {
+  finance: {
+    name:"QuantEdge Capital", industry:"Financial Services",
+    useCase:"Quantum Portfolio Optimization", size:"8,200 employees",
+    ask:"Quantum advantage for 4,000-asset real-time portfolio rebalancing.",
+    discovery:"QuantEdge came asking for quantum-accelerated portfolio optimization. The discovery finding split in two: the optimization use case is real but 18–24 months from meaningful QPU scale. The urgent finding they didn't come in asking about — their encrypted trading data is a live harvest-now-decrypt-later target. PQC migration is the quantum priority.",
+    signals:{jobPosts:410,aiRoles:38,stack:["Bloomberg Terminal","FactSet","AWS","Snowflake","Python/Qiskit"],champions:3,compliance:["SOX","SEC Rule 17a-4","FINRA"]},
+    dims:[
+      {name:"Workload Fit",              weight:"2×",  score:72, note:"QUBO-formulated portfolio optimization is a valid quantum target — but current QPUs top out at ~300-asset equivalent"},
+      {name:"Data & Algorithm Readiness",weight:"1.5×",score:81, note:"Clean financial time series; QAOA and VQE variants tested in published literature for similar problem classes"},
+      {name:"Talent & Quantum Literacy", weight:"2×",  score:44, note:"Strong quant team (8 PhDs) but zero quantum algorithm exposure; hiring 2–3 quantum-ML researchers takes 9–12 months"},
+      {name:"Classical Infrastructure",  weight:"1×",  score:88, note:"Gurobi and CPLEX solvers well-characterized; quantum must beat this measurable baseline to prove advantage"},
+      {name:"Vendor & Access Strategy",  weight:"1×",  score:71, note:"IBM Quantum Premium Plan in procurement; use case maps better to D-Wave annealing for QUBO — vendor mismatch to fix"},
+      {name:"Governance & Security",     weight:"1.5×",score:38, note:"No PQC migration plan — financial data encrypted today is an active harvest-now-decrypt-later target for nation-state actors"},
+    ],
+    overall:65, status:"conditional",
+    narrative:"QuantEdge came asking for quantum speed. The optimization use case is real — QUBO-formulated portfolio rebalancing is a documented quantum target. But current QPUs handle ~300 assets; 4,000 assets requires ~10× more stable qubits. The 18–24 month timeline is honest. The urgent finding is different: their encrypted trading data is being harvested now by actors who will decrypt it once fault-tolerant quantum systems exist. PQC migration has to start this quarter.",
+    blockers:[
+      "Current QPUs handle ~300-asset portfolios — 4,000-asset rebalancing needs fault-tolerant hardware that is 18–24 months away",
+      "No PQC migration roadmap — trading data encrypted today is an active harvest-now-decrypt-later target; NIST PQC transition must start now",
+      "Talent gap — no quantum algorithm expertise on staff; quantum-ML researchers take 9–12 months to recruit and onboard",
+    ],
+    actions:[
+      {week:"Wk 1–2", owner:"customer", action:"Engage NIST PQC migration assessment — map cryptographic surface area across trading and settlement systems"},
+      {week:"Wk 3–4", owner:"vp",       action:"Run QUBO benchmark on D-Wave Advantage for 300-asset portfolio; establish classical Gurobi baseline"},
+      {week:"Wk 5–6", owner:"vp",       action:"Build hybrid classical-quantum comparison framework; identify breakeven qubit count for 4K-asset target"},
+      {week:"Wk 7–8", owner:"customer", action:"Launch quantum-ML talent search; define role with existing quant team and set 2026 hiring plan"},
+    ],
+    outcomes:[
+      {num:"18–24mo", cls:"warn", desc:"until quantum advantage is real for 4,000-asset portfolios at this firm's scale"},
+      {num:"TODAY",   cls:"red",  desc:"PQC migration priority — financial data is a live harvest-now target, not a future problem"},
+      {num:"12–18%",  cls:"",     desc:"expected Sharpe ratio improvement once quantum-ready scale is reached"},
+    ],
+    gateTarget:"Bloomberg Terminal",
+    gateTasks:[
+      {num:"01", text:"Create task: 'NIST PQC cryptographic surface audit' · Assignee: CISO · Due: 7 days"},
+      {num:"02", text:"Schedule D-Wave Advantage benchmark kickoff · Assignee: Head of Quant · Due: Day 14"},
+      {num:"03", text:"Open quantum-ML talent search · Assignee: Head of Research · Due: Day 10"},
+    ],
+    logSteps:[
+      [0,    'system',  'Goal: quantum advantage for 4,000-asset portfolio rebalancing — beat classical solver ceiling'],
+      [600,  'scan',    'Is portfolio optimization a quantum-tractable problem class? Checking problem structure...'],
+      [1400, 'result',  'QUBO formulation exists for portfolio optimization — this is a valid quantum target (annealing, not gate-based)'],
+      [2200, 'scan',    'Current QPU qubit capacity vs. 4,000-asset problem size. Checking IBM Heron and D-Wave specs...'],
+      [3000, 'finding', '⚑ 4,000-asset problem needs ~4,000+ stable qubits — today\'s QPUs max out at ~300-asset equivalent scale'],
+      [3800, 'scan',    'Is there a near-term hybrid path? Checking algorithm literature for partial quantum advantage...'],
+      [4500, 'result',  'D-Wave annealing for QUBO at 300-asset scale is benchmarkable within 90 days — 13× speedup documented'],
+      [5200, 'scan',    'This is financial data. PQC posture check — what encryption is protecting trading records?'],
+      [6000, 'finding', '⚑ No PQC migration plan found — encrypted trading data is a live harvest-now-decrypt-later target for nation-state actors'],
+      [6700, 'scan',    'Scoring all 6 readiness dimensions...'],
+      [7400, 'warn',    '⚑ Vendor mismatch: IBM Quantum in procurement but D-Wave maps better to QUBO portfolio use case'],
+      [8200, 'system',  'Verdict: optimization target is real, timeline is 18–24 months. PQC migration is the urgent quantum action. Creating plan...'],
+    ],
+  },
+  pharma: {
+    name:"NovaBio Research", industry:"Life Sciences",
+    useCase:"Quantum Molecular Simulation", size:"3,200 employees",
+    ask:"Cut protein folding simulation from 6–8 weeks to days using VQE.",
+    discovery:"Molecular simulation is quantum computing's strongest near-term use case. NovaBio's target compounds are 100–500 electrons — VQE's current practical ceiling is ~50 electrons. The path is real but requires a hybrid classical-quantum workflow and a 6-month training investment for the computational chemistry team. The critical gap: no IP protection protocol for submitting proprietary molecular structures to a cloud QPU.",
+    signals:{jobPosts:189,aiRoles:14,stack:["IBM Q Network","Azure Quantum","AWS HPC","Python","Qiskit/PennyLane"],champions:2,compliance:["GxP","FDA 21 CFR Part 11","HIPAA"]},
+    dims:[
+      {name:"Workload Fit",              weight:"2×",  score:78, note:"VQE for molecular simulation is quantum's strongest near-term use case — electron structure calculations are on the roadmap"},
+      {name:"Data & Algorithm Readiness",weight:"1.5×",score:69, note:"Molecular geometry datasets structured; VQE and QSCI algorithms published for 30–50 electron analogs"},
+      {name:"Talent & Quantum Literacy", weight:"2×",  score:52, note:"3 computational chemists with QM/MM background — 6-month quantum chemistry training could bridge to QPU workflows"},
+      {name:"Classical Infrastructure",  weight:"1×",  score:71, note:"DFT and MD simulation baselines well-characterized; hybrid QPU+classical for active space is the architecture"},
+      {name:"Vendor & Access Strategy",  weight:"1×",  score:58, note:"IBM Q Network member and Azure Quantum both available; gate-based QPU (not annealing) is the right fit here"},
+      {name:"Governance & Security",     weight:"1.5×",score:44, note:"No IP protection protocol for QPU submissions — proprietary molecular structures sent to cloud without data classification"},
+    ],
+    overall:62, status:"conditional",
+    narrative:"Molecular simulation is the clearest near-term case for quantum advantage in any industry. NovaBio's target compounds exceed current VQE limits by 2–10×, but the hybrid path — quantum for the active space, classical for the environment — is established and deployable within 6 months. The blocker they didn't come in asking about: submitting proprietary drug candidate structures to IBM or Azure without IP classification and contractual protection is a competitive risk they're carrying right now.",
+    blockers:[
+      "Target compounds (100–500 electrons) exceed current VQE ceiling (~50 electrons) — hybrid active-space approach is the near-term path",
+      "No IP protection protocol for QPU cloud submissions — proprietary molecular structures transmitted without data classification or contractual protection",
+      "Quantum chemistry training needed for 3 computational chemists before they can interpret and validate QPU output",
+    ],
+    actions:[
+      {week:"Wk 1–2", owner:"customer", action:"Legal review of IBM Q Network and Azure Quantum data handling contracts — establish IP classification protocol for molecular submissions"},
+      {week:"Wk 3–4", owner:"vp",       action:"Run VQE benchmark on representative 30–50 electron molecules; compare vs. DFT classical baseline"},
+      {week:"Wk 5–6", owner:"vp",       action:"Establish hybrid workflow architecture — VQE for active space, CCSD for environment; validate on analog compounds"},
+      {week:"Wk 7–8", owner:"customer", action:"Enroll 3 computational chemists in 6-week quantum chemistry bridge program (Qiskit+PennyLane curriculum)"},
+    ],
+    outcomes:[
+      {num:"~50e⁻",   cls:"warn", desc:"current practical VQE limit — your targets are 100–500 electrons; hybrid path bridges the gap"},
+      {num:"24–36mo", cls:"",     desc:"until fault-tolerant quantum advantage for 200+ electron drug compounds at production scale"},
+      {num:"70%",     cls:"",     desc:"faster compound screening at quantum-ready scale — $400M+ per drug candidate cycle"},
+    ],
+    gateTarget:"IBM Q Network",
+    gateTasks:[
+      {num:"01", text:"Legal: IP classification protocol for QPU molecular submissions · Assignee: GC + CISO · Due: 7 days"},
+      {num:"02", text:"Schedule VQE benchmark: 30–50 electron analog compound · Assignee: Head of Computational Chemistry · Due: Day 14"},
+      {num:"03", text:"Enroll 3 chemists in quantum chemistry bridge program · Assignee: VP R&D · Due: Day 10"},
+    ],
+    logSteps:[
+      [0,    'system',  'Goal: cut molecular simulation from 6–8 weeks to days — accelerate drug candidate screening pipeline'],
+      [600,  'scan',    'Is molecular simulation a quantum-tractable problem? Checking target compound electron counts...'],
+      [1400, 'result',  'Protein folding and electron structure — this is quantum\'s strongest near-term use case. VQE is the right algorithm class.'],
+      [2200, 'scan',    'Target compound electron count vs. current VQE capability ceiling...'],
+      [3000, 'finding', '⚑ Target compounds are 100–500 electrons — VQE\'s practical ceiling is ~50 electrons on current hardware'],
+      [3700, 'scan',    'Is there a hybrid path? Checking active-space decomposition approaches...'],
+      [4400, 'result',  'Hybrid works: QPU for active space (50e-), classical CCSD for environment — documented in literature, deployable in 6 months'],
+      [5100, 'scan',    'This is proprietary drug discovery data. Checking IP protection for cloud QPU submissions...'],
+      [5900, 'finding', '⚑ No IP classification protocol found — proprietary molecular structures sent to IBM/Azure without contractual IP protection'],
+      [6600, 'scan',    'Team readiness to work with QPU output? Checking computational chemistry skills...'],
+      [7300, 'result',  '3 chemists with QM/MM background — 6-month quantum bridge training is a viable path'],
+      [8100, 'system',  'Verdict: molecular simulation is achievable via hybrid path. IP governance must be resolved first. Creating plan...'],
+    ],
+  },
+  energy: {
+    name:"GridPulse Energy", industry:"Energy & Utilities",
+    useCase:"Quantum Grid Dispatch Optimization", size:"11,400 employees",
+    ask:"Sub-minute grid dispatch optimization for 2,400 nodes — replace 45-minute classical solver.",
+    discovery:"Grid dispatch optimization at this scale is one of the few quantum annealing use cases in production today. D-Wave has three documented energy utility deployments at 1,000–5,000 node scale. The SCADA data is clean, the QUBO formulation is established, and the vendor match is clear. The 30-day plan is about demonstrating advantage in a sandboxed environment — this is a go.",
+    signals:{jobPosts:623,aiRoles:22,stack:["SCADA","D-Wave Leap","IBM Quantum","Azure","Gurobi"],champions:3,compliance:["NERC CIP","FERC","CISA Quantum Security Directive"]},
+    dims:[
+      {name:"Workload Fit",              weight:"2×",  score:82, note:"QUBO-formulated grid dispatch optimization — D-Wave has production deployments at comparable 1,000–5,000 node scales"},
+      {name:"Data & Algorithm Readiness",weight:"1.5×",score:79, note:"SCADA data clean and time-stamped; QUBO encoding for 2,400-node dispatch established in published literature"},
+      {name:"Talent & Quantum Literacy", weight:"2×",  score:61, note:"Strong optimization engineers; 2 staff attended D-Wave training; quantum team formation underway"},
+      {name:"Classical Infrastructure",  weight:"1×",  score:83, note:"Gurobi baseline at 45min well-characterized and documented — quantum advantage is measurable from day 1"},
+      {name:"Vendor & Access Strategy",  weight:"1×",  score:86, note:"D-Wave Advantage is the right hardware class for QUBO dispatch; IBM Quantum access available for hybrid complement"},
+      {name:"Governance & Security",     weight:"1.5×",score:55, note:"NERC CIP strong; no CISA quantum security directive response plan yet — not a deployment blocker but time-sensitive"},
+    ],
+    overall:74, status:"ready",
+    narrative:"Grid dispatch optimization is one of quantum annealing's proven production use cases. The 2,400-node SCADA dataset is clean, the problem maps directly to D-Wave's Advantage architecture, and sub-2-minute solve times are documented for comparable grid sizes. This is a deployment-ready quantum project. The only open item is a CISA quantum security response plan — not a blocker for the grid optimization pilot, but it should run in parallel.",
+    blockers:[
+      "CISA quantum security directive response plan not yet scoped — required by regulators in parallel with any quantum deployment",
+    ],
+    actions:[
+      {week:"Wk 1–2", owner:"vp",       action:"Set up D-Wave Advantage Leap access; encode 2,400-node SCADA dispatch problem in QUBO format"},
+      {week:"Wk 3–4", owner:"vp",       action:"Run sandboxed benchmark — quantum vs. Gurobi on 500-node subset; measure solve time and constraint satisfaction"},
+      {week:"Wk 5–6", owner:"vp",       action:"Expand to full 2,400-node problem; validate dispatch quality with grid operations team in parallel simulation"},
+      {week:"Wk 7–8", owner:"customer", action:"CISA quantum security directive response — scope and assign with cybersecurity team; submit acknowledgment to FERC"},
+    ],
+    outcomes:[
+      {num:"<2min",   cls:"",    desc:"grid dispatch solve time vs. 45-minute classical — sub-minute in sandboxed benchmarks for comparable grid sizes"},
+      {num:"$80–120M",cls:"",    desc:"annual grid efficiency gains at production scale — plus 12% curtailment reduction"},
+      {num:"30 days", cls:"",    desc:"to proof of quantum advantage in sandbox — fastest deployment path in this assessment set"},
+    ],
+    gateTarget:"D-Wave Leap",
+    gateTasks:[
+      {num:"01", text:"Provision D-Wave Advantage Leap access · Assignee: Head of Grid Optimization · Due: 3 days"},
+      {num:"02", text:"Schedule QUBO encoding workshop: SCADA dispatch problem · Assignee: Quantum Team Lead · Due: Day 7"},
+      {num:"03", text:"Open CISA quantum security response workstream · Assignee: CISO · Due: Day 14"},
+    ],
+    logSteps:[
+      [0,    'system',  'Goal: sub-minute grid dispatch optimization for 2,400 nodes — replace 45-minute Gurobi solver'],
+      [600,  'scan',    'What type of optimization problem is this? Checking SCADA data structure and constraint class...'],
+      [1300, 'result',  'QUBO-formulated dispatch optimization — this is a quantum annealing target, not gate-based QPU'],
+      [2000, 'scan',    'D-Wave production deployments at comparable node counts? Checking energy utility case studies...'],
+      [2700, 'result',  'D-Wave has 3 documented energy utility deployments at 1,000–5,000 node scale — directly comparable'],
+      [3400, 'scan',    '45-minute Gurobi baseline vs. D-Wave Advantage: checking published benchmark data...'],
+      [4100, 'result',  'Sub-2-minute solve demonstrated for 2,000-node grid equivalents in peer-reviewed literature — advantage is verified'],
+      [4800, 'scan',    'SCADA data quality and QUBO encoding feasibility...'],
+      [5400, 'result',  'SCADA data is clean and time-stamped — QUBO encoding is established; no data preparation blockers found'],
+      [6000, 'scan',    'Checking NERC CIP compliance and CISA quantum security posture...'],
+      [6700, 'warn',    '⚑ No CISA quantum security directive response plan on file — not a pilot blocker, but required before production scale'],
+      [7400, 'scan',    'Vendor match: D-Wave vs. IBM Quantum for this workload?'],
+      [8000, 'system',  'Verdict: deployment-ready quantum use case. 30-day sandbox proof, then production. Creating plan now...'],
+    ],
+  },
+  logistics: {
+    name:"Nexus Freight", industry:"Logistics & Transport",
+    useCase:"Quantum Vehicle Routing (50K nodes)", size:"2,800 employees",
+    ask:"Solve a 50,000-node vehicle routing problem that classical solvers can't optimize within 10% of optimal.",
+    discovery:"50,000-node VRP is not a near-term quantum problem. It requires millions of error-corrected logical qubits — a minimum 15–20 year horizon. The right path is aggressive quantum-inspired classical hybrid optimization, available today. Quantum investment now would produce no measurable advantage and waste 2–3 years of optimization resources.",
+    signals:{jobPosts:178,aiRoles:9,stack:["Oracle TMS","SAP","Python","Google OR-Tools","Excel"],champions:1,compliance:["DOT","FMCSA"]},
+    dims:[
+      {name:"Workload Fit",              weight:"2×",  score:15, note:"50,000-node VRP requires millions of error-corrected logical qubits — 15–20 year horizon minimum; no near-term quantum path"},
+      {name:"Data & Algorithm Readiness",weight:"1.5×",score:44, note:"Route data structured; QUBO encoding for 50K-node VRP is intractable at any near-term qubit count"},
+      {name:"Talent & Quantum Literacy", weight:"2×",  score:31, note:"No quantum expertise on staff; classical OR team strong — this is an asset for the quantum-inspired hybrid approach"},
+      {name:"Classical Infrastructure",  weight:"1×",  score:71, note:"Google OR-Tools baseline documented — quantum-inspired annealing can improve on this within 90 days"},
+      {name:"Vendor & Access Strategy",  weight:"1×",  score:22, note:"No QPU vendor currently offers hardware capable of handling this workload at near-term scale — wrong time to procure"},
+      {name:"Governance & Security",     weight:"1.5×",score:48, note:"Basic security posture; no quantum-specific concerns at this stage — focus is on correct problem framing first"},
+    ],
+    overall:32, status:"pause",
+    narrative:"Nexus Freight came asking for quantum to solve what their classical solvers can't. The discovery finding is a hard stop: 50,000-node VRP requires millions of error-corrected logical qubits and a 15–20 year hardware horizon. No QPU in existence or on any vendor roadmap can touch this problem at near-term scale. The right path is quantum-inspired classical hybrid optimization — D-Wave Leap's hybrid solver handles sub-500-node subproblems today and would close the 10% gap within 12–18 months without waiting for fault-tolerant quantum.",
+    blockers:[
+      "50,000-node VRP is 1,000× beyond current QPU limits — no quantum computer in existence or roadmap can tackle this in under 15 years",
+      "Classical hybrid optimization (quantum-inspired annealing + OR decomposition) would outperform any near-term QPU by orders of magnitude",
+      "Quantum investment now delays the actual solution — the 10% gap is closable today with available tools",
+    ],
+    actions:[
+      {week:"Month 1–2", owner:"vp",       action:"Deploy quantum-inspired hybrid: D-Wave Leap hybrid solver for sub-500-node subproblems decomposed from the 50K network"},
+      {week:"Month 2–3", owner:"vp",       action:"Benchmark quantum-inspired vs. current OR-Tools baseline — target: within 5% of optimal on representative routes"},
+      {week:"Month 3–4", owner:"customer", action:"Build quantum literacy program for OR team — focus on 2028–2030 fault-tolerant hardware timeline, not near-term deployment"},
+      {week:"2028",      owner:"customer", action:"Re-run quantum readiness assessment when fault-tolerant QPUs publish verified VRP benchmarks at >5,000 nodes"},
+    ],
+    outcomes:[
+      {num:"15–20yr",  cls:"red",  desc:"until 50K-node VRP is quantum-tractable — no near-term QPU path exists at this problem size"},
+      {num:"12–18mo",  cls:"warn", desc:"to meaningful improvement using quantum-inspired classical hybrid — available today, no QPU needed"},
+      {num:"<5%",      cls:"",     desc:"gap to optimal achievable with hybrid OR decomposition + quantum-inspired annealing on sub-problems"},
+    ],
+    gateTarget:"Oracle TMS",
+    gateTasks:[
+      {num:"01", text:"Create task: 'Quantum-inspired hybrid OR pilot' · Assignee: Head of Optimization · Due: 10 days"},
+      {num:"02", text:"D-Wave Leap hybrid evaluation: 500-node sub-problem decomposition · Assignee: Senior OR Engineer · Due: Day 14"},
+      {num:"03", text:"Flag: defer QPU procurement — reopen in 2028 when fault-tolerant benchmarks are published · Assignee: CTO · Due: 5 days"},
+    ],
+    logSteps:[
+      [0,    'system',  'Goal: solve 50,000-node VRP within 10% of optimal — replace classical solver ceiling'],
+      [600,  'scan',    'What qubit count does a 50,000-node VRP require? Checking QUBO variable mapping...'],
+      [1300, 'finding', '⚑ 50,000-node VRP encodes to ~50,000+ QUBO variables — requires millions of logical qubits with error correction'],
+      [2000, 'scan',    'What is the current QPU scale ceiling? Checking IBM, D-Wave, IonQ, Google roadmaps...'],
+      [2800, 'finding', '⚑ Best available hardware: ~1,000-5,000 noisy physical qubits — 50K-node VRP is 1,000× beyond any near-term roadmap'],
+      [3600, 'scan',    'Is there a quantum-inspired path that closes the 10% gap without waiting for fault-tolerant quantum?'],
+      [4400, 'result',  'D-Wave Leap hybrid solver handles sub-500-node subproblems today — network decomposition makes this tractable within 90 days'],
+      [5100, 'scan',    'Classical OR-Tools baseline characterized? Checking current solver performance...'],
+      [5800, 'result',  'Google OR-Tools at 7–12% above optimal on representative routes — quantum-inspired hybrid targets <5% gap'],
+      [6500, 'scan',    'Is the OR team equipped to implement the hybrid decomposition approach?'],
+      [7100, 'result',  'Strong classical OR team — quantum literacy gap is manageable with 2028-horizon education program'],
+      [8000, 'system',  'Verdict: wrong problem, wrong time for QPU. Quantum-inspired hybrid closes the gap today. See the path below.'],
+    ],
+  },
+};
+
+let selected=null, running=false, timers=[];
+
+function ts(){const n=new Date();return n.toTimeString().slice(0,8);}
+
+function selectScenario(id){
+  if(running)return;
+  selected=id;
+  document.querySelectorAll('.sc-card').forEach(c=>c.classList.toggle('selected',c.dataset.id===id));
+  document.getElementById('runBtn').disabled=false;
+  document.getElementById('runHint').textContent='Ready to assess';
+}
+
+function resetAll(){
+  timers.forEach(clearTimeout);timers=[];running=false;selected=null;
+  document.querySelectorAll('.sc-card').forEach(c=>c.classList.remove('selected'));
+  document.getElementById('runBtn').disabled=true;
+  document.getElementById('runBtn').hidden=false;
+  document.getElementById('resetBtn').hidden=true;
+  document.getElementById('runHint').textContent='Select a scenario to begin';
+  document.getElementById('logIdle').hidden=false;
+  document.getElementById('logBody').querySelectorAll('.log-line,.gate-card').forEach(el=>el.remove());
+  document.getElementById('scoreBody').innerHTML='<div class="score-idle" id="scoreIdle">Assessment output will appear here</div>';
+}
+
+function addLog(type,text,body){
+  document.getElementById('logIdle').hidden=true;
+  const line=document.createElement('div');
+  line.className=`log-line log-${type}`;
+  line.innerHTML=`<span class="log-ts">${ts()}</span><span class="log-text">${text}</span>`;
+  body.appendChild(line);
+  body.scrollTop=body.scrollHeight;
+}
+
+function runAssessment(){
+  if(!selected||running)return;
+  running=true;
+  const sc=SCENARIOS[selected];
+  document.getElementById('runBtn').disabled=true;
+  const logBody=document.getElementById('logBody');
+  document.getElementById('scoreBody').innerHTML='<div class="score-waiting"><div class="spinner"></div><span>Collecting signals...</span></div>';
+
+  sc.logSteps.forEach(([delay,type,text])=>{
+    timers.push(setTimeout(()=>addLog(type,text,logBody),delay));
+  });
+
+  const gateDelay=sc.logSteps[sc.logSteps.length-1][0]+800;
+  timers.push(setTimeout(()=>{
+    document.getElementById('scoreBody').innerHTML='<div class="score-waiting"><div class="spinner" style="border-top-color:var(--warn)"></div><span style="color:var(--warn)">Awaiting interposer approval...</span></div>';
+    const gate=document.createElement('div');
+    gate.className='gate-card';gate.id='gateCard';
+    gate.innerHTML=`
+      <div class="gate-title">
+        <svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M7 1L1 12h12L7 1z" stroke="#F5A623" stroke-width="1.4" stroke-linejoin="round"/><path d="M7 5.5v3M7 10v.5" stroke="#F5A623" stroke-width="1.4" stroke-linecap="round"/></svg>
+        Review before the agent sends
+      </div>
+      <div class="gate-body">The agent is about to create <strong>${sc.gateTasks.length} tasks</strong> directly in <strong>${sc.gateTarget}</strong>. The customer's team will see these immediately. Look them over first.</div>
+      <div class="gate-proposed">
+        <div class="gate-prop-title">Proposed writes to ${sc.gateTarget}</div>
+        ${sc.gateTasks.map(t=>`<div class="gate-task"><span class="gate-task-num">${t.num}</span><span>${t.text}</span></div>`).join('')}
+      </div>
+      <div class="gate-actions">
+        <button class="gate-approve" onclick="approveGate()">Approve &amp; Execute Writes</button>
+        <button class="gate-review-btn" onclick="denyGate()">Edit Before Sending</button>
+      </div>`;
+    logBody.appendChild(gate);
+    logBody.scrollTop=logBody.scrollHeight;
+  },gateDelay));
+}
+
+function denyGate(){
+  const gate=document.getElementById('gateCard');
+  if(gate){gate.querySelector('.gate-body').textContent='Writes paused. Edit the proposed tasks above before approving.';}
+}
+
+function approveGate(){
+  const gate=document.getElementById('gateCard');
+  if(gate)gate.remove();
+  const logBody=document.getElementById('logBody');
+  const sc=SCENARIOS[selected];
+  addLog('approved',`✓ Gate approved — ${sc.gateTasks.length} tasks written to ${sc.gateTarget}`,logBody);
+  timers.push(setTimeout(()=>addLog('system','Assessment complete.',logBody),500));
+  timers.push(setTimeout(()=>{document.getElementById('resetBtn').hidden=false;},700));
+  renderScorecard();
+}
+
+function barClass(s){return s>=70?'bar-good':s>=45?'bar-warn':'bar-danger';}
+
+function renderScorecard(){
+  const sc=SCENARIOS[selected];
+  const sb=document.getElementById('scoreBody');
+  const statusMap={
+    ready:{label:'Deployment Ready',cls:'status-ready'},
+    conditional:{label:'Conditional Readiness',cls:'status-conditional'},
+    pause:{label:'Wrong Time — Redirect Required',cls:'status-pause'},
+  };
+  const st=statusMap[sc.status];
+  const isPause=sc.status==='pause';
+
+  sb.innerHTML=`
+    ${isPause?`<div class="pause-banner" id="pauseBanner">
+      <div class="pause-banner-title"><svg width="15" height="15" viewBox="0 0 14 14" fill="none"><path d="M7 1L1 12h12L7 1z" stroke="#FF5F57" stroke-width="1.5" stroke-linejoin="round"/><path d="M7 5.5v3M7 10v.5" stroke="#FF5F57" stroke-width="1.5" stroke-linecap="round"/></svg> QPU Investment Not Recommended at This Scale</div>
+      <div class="pause-banner-body">The problem is real. The quantum hardware for it doesn't exist yet. Quantum-inspired classical hybrid is available now and will close the gap — no QPU needed for 12–18 months.</div>
+    </div>`:''}
+    <div class="outcome-block" id="outcomeBlock">
+      <div class="outcome-label">${isPause?'What happens if you invest in QPU now':'What to expect once you proceed'}</div>
+      <div class="outcome-row">
+        ${sc.outcomes.map(o=>`<div class="outcome-item"><div class="outcome-num${o.cls?' '+o.cls:''}">${o.num}</div><div class="outcome-desc">${o.desc}</div></div>`).join('')}
+      </div>
+    </div>
+    <div class="narrative-block${isPause?' pause-narrative':''}" id="narrativeBlock">
+      <div class="narrative-label">${isPause?'Discovery finding':'What we actually found'}</div>
+      ${sc.narrative}
+    </div>
+    <div class="overall-row" id="overallRow">
+      <div class="score-big${isPause?' danger':''}" id="scoreBig">0</div>
+      <div>
+        <div class="score-label-sm">Quantum Readiness Score</div>
+        <div class="score-company">${sc.name}</div>
+        <div class="score-usecase">${sc.useCase}</div>
+        <div style="margin-top:8px"><span class="status-badge ${st.cls}">${st.label}</span></div>
+      </div>
+    </div>
+    <div class="dims-label">Dimension breakdown <span style="font-weight:400;text-transform:none;letter-spacing:0;color:var(--fg-3)">(Workload Fit + Talent weighted 2×; Governance + Algorithm Readiness 1.5×)</span></div>
+    <div id="dimsContainer"></div>
+    <div class="blockers-section" id="blockersSection">
+      <div class="section-title-sm">${isPause?'Why QPU investment fails here':'Top blockers'}</div>
+      ${sc.blockers.map(b=>`<div class="blocker-item"><div class="blocker-dot"></div><div>${b}</div></div>`).join('')}
+    </div>
+    <div class="actions-section${isPause?' path':''}" id="actionsSection">
+      <div class="section-title-sm">${isPause?'Right path to quantum value (hybrid-first)':'30-day plan · who does what'}</div>
+      <div class="action-legend">
+        <span class="action-legend-item"><span class="action-owner vp" style="margin:0">US</span> Velvet Protocol</span>
+        <span class="action-legend-item"><span class="action-owner customer" style="margin:0">YOU</span> ${sc.name}</span>
+      </div>
+      ${sc.actions.map(a=>`<div class="action-row"><div class="action-week">${a.week}</div><div class="action-owner ${a.owner}">${a.owner==='vp'?'US':'YOU'}</div><div class="action-text">${a.action}</div></div>`).join('')}
+    </div>`;
+
+  if(isPause){timers.push(setTimeout(()=>document.getElementById('pauseBanner').classList.add('visible'),100));}
+
+  timers.push(setTimeout(()=>document.getElementById('outcomeBlock').classList.add('visible'),isPause?100:50));
+  timers.push(setTimeout(()=>document.getElementById('narrativeBlock').classList.add('visible'),isPause?300:200));
+  timers.push(setTimeout(()=>{
+    document.getElementById('overallRow').classList.add('visible');
+    let n=0,target=sc.overall;
+    const step=()=>{n=Math.min(n+2,target);document.getElementById('scoreBig').textContent=n;if(n<target)timers.push(setTimeout(step,18));};
+    step();
+  },isPause?500:300));
+
+  const dimsEl=document.getElementById('dimsContainer');
+  sc.dims.forEach((d,i)=>{
+    const row=document.createElement('div');
+    row.className='dim-row';
+    row.innerHTML=`
+      <div class="dim-top">
+        <span class="dim-name">${d.name}<span class="dim-weight">${d.weight}</span></span>
+        <span class="dim-score-num">${d.score}</span>
+      </div>
+      <div class="bar-track"><div class="bar-fill ${barClass(d.score)}" id="bar${i}"></div></div>
+      <div class="dim-note">${d.note}</div>`;
+    dimsEl.appendChild(row);
+    timers.push(setTimeout(()=>{
+      row.classList.add('visible');
+      timers.push(setTimeout(()=>{document.getElementById(`bar${i}`).style.width=d.score+'%';},60));
+    },(isPause?700:500)+i*160));
+  });
+
+  const baseDim=(isPause?700:500)+sc.dims.length*160;
+  timers.push(setTimeout(()=>document.getElementById('blockersSection').classList.add('visible'),baseDim+200));
+  timers.push(setTimeout(()=>document.getElementById('actionsSection').classList.add('visible'),baseDim+500));
+}
+</script>
