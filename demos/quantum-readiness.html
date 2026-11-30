@@ -201,13 +201,13 @@ body{
 <div class="stats-strip">
   <div class="stat-item">
     <div class="stat-num">50%</div>
-    <div class="stat-desc">of "quantum ready" programs are targeting the wrong problem class for current QPU capabilities</div>
+    <div class="stat-desc">of companies claiming "quantum readiness" are chasing use cases the hardware can't support for 10+ years</div>
     <div class="stat-src">WEF Quantum Economy Network, 2025</div>
   </div>
   <div class="stat-item">
-    <div class="stat-num">NOW</div>
-    <div class="stat-desc">harvest-now-decrypt-later attacks are active — data encrypted today is a future quantum target</div>
-    <div class="stat-src">CISA Post-Quantum Cryptography Initiative, 2024</div>
+    <div class="stat-num">TODAY</div>
+    <div class="stat-desc">bad actors are stealing encrypted data now, planning to read it once quantum computers are powerful enough</div>
+    <div class="stat-src">CISA, 2024</div>
   </div>
   <div class="stat-item">
     <div class="stat-num">$1.3T</div>
@@ -222,26 +222,26 @@ body{
   <div class="sc-card" data-id="finance" onclick="selectScenario('finance')">
     <div class="sc-industry">Financial Services · 8,200-person asset manager</div>
     <div class="sc-name">QuantEdge Capital</div>
-    <div class="sc-ask">"We manage 4,000 assets. Classical solvers are hitting their ceiling. We want quantum for real-time portfolio rebalancing before our competitors get there."</div>
-    <div class="sc-metric">If it works: 12–18% Sharpe ratio improvement — ~$340M AUM upside</div>
+    <div class="sc-ask">"We manage 4,000 investments. Our current system can't find the best mix fast enough. We want quantum to do it in real time before our competitors get there."</div>
+    <div class="sc-metric">If it works: 12–18% better portfolio performance — ~$340M upside</div>
   </div>
   <div class="sc-card" data-id="pharma" onclick="selectScenario('pharma')">
     <div class="sc-industry">Life Sciences · 3,200-person pharma research org</div>
     <div class="sc-name">NovaBio Research</div>
-    <div class="sc-ask">"Protein folding simulations take 6–8 weeks per compound. We want quantum to cut that to days and accelerate our drug discovery pipeline."</div>
-    <div class="sc-metric">If it works: 70% faster compound screening — $400M+ per drug cycle</div>
+    <div class="sc-ask">"Testing how a drug molecule behaves takes 6–8 weeks per compound. We want quantum to cut that to days and speed up which drugs make it to clinical trials."</div>
+    <div class="sc-metric">If it works: 70% faster drug screening — $400M+ per drug cycle</div>
   </div>
   <div class="sc-card" data-id="energy" onclick="selectScenario('energy')">
     <div class="sc-industry">Energy &amp; Utilities · 11,400-person grid operator</div>
     <div class="sc-name">GridPulse Energy</div>
-    <div class="sc-ask">"We manage a 2,400-node grid. Classical optimization takes 45 minutes. We need sub-minute for real-time dispatch decisions."</div>
-    <div class="sc-metric">If it works: $80–120M/yr grid efficiency + 12% curtailment reduction</div>
+    <div class="sc-ask">"We manage electricity flow across 2,400 connection points. Figuring out the best routing takes 45 minutes. We need it in under a minute for real-time decisions."</div>
+    <div class="sc-metric">If it works: $80–120M/yr in grid efficiency + 12% less wasted electricity</div>
   </div>
   <div class="sc-card decline-card" data-id="logistics" onclick="selectScenario('logistics')">
     <div class="sc-industry">Logistics &amp; Transport · 2,800-person freight carrier</div>
     <div class="sc-name">Nexus Freight</div>
-    <div class="sc-ask">"We have 50,000 delivery nodes and 3,000 vehicles. Classical solvers can't get within 10% of optimal. We want quantum to solve it."</div>
-    <div class="sc-metric">Not the right time — 50K-node VRP is 15–20 years from quantum tractability</div>
+    <div class="sc-ask">"We have 50,000 delivery stops and 3,000 trucks. Our routing software can't get within 10% of the best answer. We want quantum to solve it."</div>
+    <div class="sc-metric">Not the right time — a quantum computer that can handle this doesn't exist yet and won't for 15–20 years</div>
   </div>
 </div>
 
@@ -297,212 +297,212 @@ const SCENARIOS = {
   finance: {
     name:"QuantEdge Capital", industry:"Financial Services",
     useCase:"Quantum Portfolio Optimization", size:"8,200 employees",
-    ask:"Quantum advantage for 4,000-asset real-time portfolio rebalancing.",
-    discovery:"QuantEdge came asking for quantum-accelerated portfolio optimization. The discovery finding split in two: the optimization use case is real but 18–24 months from meaningful QPU scale. The urgent finding they didn't come in asking about — their encrypted trading data is a live harvest-now-decrypt-later target. PQC migration is the quantum priority.",
-    signals:{jobPosts:410,aiRoles:38,stack:["Bloomberg Terminal","FactSet","AWS","Snowflake","Python/Qiskit"],champions:3,compliance:["SOX","SEC Rule 17a-4","FINRA"]},
+    ask:"Use quantum computing to find the best mix of 4,000 investments in real time.",
+    discovery:"QuantEdge came asking for speed. The idea is sound: finding the best combination of thousands of investments is exactly the kind of math quantum computers are built for. The problem is timing. Today's quantum computers can handle about 300 assets at once, not 4,000. That gap closes in 18-24 months. The bigger finding they didn't come in asking about: bad actors are secretly collecting their encrypted trading data right now, planning to read it once quantum computers are powerful enough. That risk is not in the future. It is happening today.",
+    signals:{jobPosts:410,aiRoles:38,stack:["Bloomberg Terminal","FactSet","AWS","Snowflake","Python"],champions:3,compliance:["SOX","SEC Rule 17a-4","FINRA"]},
     dims:[
-      {name:"Workload Fit",              weight:"2×",  score:72, note:"QUBO-formulated portfolio optimization is a valid quantum target — but current QPUs top out at ~300-asset equivalent"},
-      {name:"Data & Algorithm Readiness",weight:"1.5×",score:81, note:"Clean financial time series; QAOA and VQE variants tested in published literature for similar problem classes"},
-      {name:"Talent & Quantum Literacy", weight:"2×",  score:44, note:"Strong quant team (8 PhDs) but zero quantum algorithm exposure; hiring 2–3 quantum-ML researchers takes 9–12 months"},
-      {name:"Classical Infrastructure",  weight:"1×",  score:88, note:"Gurobi and CPLEX solvers well-characterized; quantum must beat this measurable baseline to prove advantage"},
-      {name:"Vendor & Access Strategy",  weight:"1×",  score:71, note:"IBM Quantum Premium Plan in procurement; use case maps better to D-Wave annealing for QUBO — vendor mismatch to fix"},
-      {name:"Governance & Security",     weight:"1.5×",score:38, note:"No PQC migration plan — financial data encrypted today is an active harvest-now-decrypt-later target for nation-state actors"},
+      {name:"Is this a quantum-solvable problem?", weight:"2x",  score:72, note:"Finding the best portfolio mix across thousands of assets is a valid quantum problem. But today's machines top out at about 300 assets. The 4,000-asset version needs hardware that is 18-24 months away."},
+      {name:"Is the data and math ready?",          weight:"1.5x",score:81, note:"Financial data is clean and well-organized. The math has been tested in research on similar investment problems."},
+      {name:"Does the team understand quantum?",    weight:"2x",  score:44, note:"Strong math team (8 PhDs) but no quantum computing knowledge on staff. Hiring the right specialists takes 9-12 months."},
+      {name:"How good is the existing solution?",   weight:"1x",  score:88, note:"Current optimization tools are well-measured. Quantum needs to beat a known, documented baseline to prove it is worth switching."},
+      {name:"Is the right vendor selected?",        weight:"1x",  score:71, note:"They are buying access to IBM's quantum computers, but this problem is better suited to D-Wave, a different type of quantum machine built for optimization."},
+      {name:"Security and compliance posture",      weight:"1.5x",score:38, note:"No plan to protect against future quantum decryption. Trading data stored today could be read by quantum computers in 5-10 years. This risk starts now."},
     ],
     overall:65, status:"conditional",
-    narrative:"QuantEdge came asking for quantum speed. The optimization use case is real — QUBO-formulated portfolio rebalancing is a documented quantum target. But current QPUs handle ~300 assets; 4,000 assets requires ~10× more stable qubits. The 18–24 month timeline is honest. The urgent finding is different: their encrypted trading data is being harvested now by actors who will decrypt it once fault-tolerant quantum systems exist. PQC migration has to start this quarter.",
+    narrative:"QuantEdge came asking for speed. The idea is right: finding the best mix of thousands of investments is exactly the kind of problem quantum computers are designed to solve faster. But today's machines can only handle about 300 assets at once. The 4,000-asset version needs roughly 10 times more capacity than any current machine has. That gap closes in 18-24 months. The finding they didn't come in asking about is more urgent. Bad actors are actively collecting their encrypted trading data today, planning to read it once a powerful enough quantum computer exists. That is not a future problem. It is happening now. Switching to quantum-resistant encryption has to start this quarter.",
     blockers:[
-      "Current QPUs handle ~300-asset portfolios — 4,000-asset rebalancing needs fault-tolerant hardware that is 18–24 months away",
-      "No PQC migration roadmap — trading data encrypted today is an active harvest-now-decrypt-later target; NIST PQC transition must start now",
-      "Talent gap — no quantum algorithm expertise on staff; quantum-ML researchers take 9–12 months to recruit and onboard",
+      "Today's quantum computers handle about 300 assets. The 4,000-asset version needs hardware that is still 18-24 months away.",
+      "Financial data stored today is being secretly collected by bad actors who plan to decrypt it once quantum computers are powerful enough. This is an active risk right now, not a future one.",
+      "No quantum expertise on the team. Hiring the right specialists takes 9-12 months.",
     ],
     actions:[
-      {week:"Wk 1–2", owner:"customer", action:"Engage NIST PQC migration assessment — map cryptographic surface area across trading and settlement systems"},
-      {week:"Wk 3–4", owner:"vp",       action:"Run QUBO benchmark on D-Wave Advantage for 300-asset portfolio; establish classical Gurobi baseline"},
-      {week:"Wk 5–6", owner:"vp",       action:"Build hybrid classical-quantum comparison framework; identify breakeven qubit count for 4K-asset target"},
-      {week:"Wk 7–8", owner:"customer", action:"Launch quantum-ML talent search; define role with existing quant team and set 2026 hiring plan"},
+      {week:"Wk 1-2", owner:"customer", action:"Identify the most sensitive financial data and start switching it to encryption that quantum computers cannot break"},
+      {week:"Wk 3-4", owner:"vp",       action:"Run a 300-asset pilot on D-Wave's quantum computer and measure it against the current tool to establish a real performance baseline"},
+      {week:"Wk 5-6", owner:"vp",       action:"Map exactly how many assets the hardware needs to support before quantum beats the current system. Set a clear go/no-go threshold."},
+      {week:"Wk 7-8", owner:"customer", action:"Start hiring quantum specialists. Define what the role needs alongside the existing math team."},
     ],
     outcomes:[
-      {num:"18–24mo", cls:"warn", desc:"until quantum advantage is real for 4,000-asset portfolios at this firm's scale"},
-      {num:"TODAY",   cls:"red",  desc:"PQC migration priority — financial data is a live harvest-now target, not a future problem"},
-      {num:"12–18%",  cls:"",     desc:"expected Sharpe ratio improvement once quantum-ready scale is reached"},
+      {num:"18-24mo", cls:"warn", desc:"until a quantum computer can handle 4,000 assets. The hardware simply does not exist yet at that scale."},
+      {num:"TODAY",   cls:"red",  desc:"the data security risk starts now. Financial records need quantum-resistant encryption before the hardware catches up."},
+      {num:"12-18%",  cls:"",     desc:"expected portfolio performance improvement once the right quantum hardware is available"},
     ],
     gateTarget:"Bloomberg Terminal",
     gateTasks:[
-      {num:"01", text:"Create task: 'NIST PQC cryptographic surface audit' · Assignee: CISO · Due: 7 days"},
-      {num:"02", text:"Schedule D-Wave Advantage benchmark kickoff · Assignee: Head of Quant · Due: Day 14"},
-      {num:"03", text:"Open quantum-ML talent search · Assignee: Head of Research · Due: Day 10"},
+      {num:"01", text:"Start quantum-resistant encryption audit across trading and settlement systems. Assignee: CISO. Due: 7 days"},
+      {num:"02", text:"Schedule D-Wave 300-asset pilot benchmark. Assignee: Head of Quant. Due: Day 14"},
+      {num:"03", text:"Open quantum specialist hiring process. Assignee: Head of Research. Due: Day 10"},
     ],
     logSteps:[
-      [0,    'system',  'Goal: quantum advantage for 4,000-asset portfolio rebalancing — beat classical solver ceiling'],
-      [600,  'scan',    'Is portfolio optimization a quantum-tractable problem class? Checking problem structure...'],
-      [1400, 'result',  'QUBO formulation exists for portfolio optimization — this is a valid quantum target (annealing, not gate-based)'],
-      [2200, 'scan',    'Current QPU qubit capacity vs. 4,000-asset problem size. Checking IBM Heron and D-Wave specs...'],
-      [3000, 'finding', '⚑ 4,000-asset problem needs ~4,000+ stable qubits — today\'s QPUs max out at ~300-asset equivalent scale'],
-      [3800, 'scan',    'Is there a near-term hybrid path? Checking algorithm literature for partial quantum advantage...'],
-      [4500, 'result',  'D-Wave annealing for QUBO at 300-asset scale is benchmarkable within 90 days — 13× speedup documented'],
-      [5200, 'scan',    'This is financial data. PQC posture check — what encryption is protecting trading records?'],
-      [6000, 'finding', '⚑ No PQC migration plan found — encrypted trading data is a live harvest-now-decrypt-later target for nation-state actors'],
-      [6700, 'scan',    'Scoring all 6 readiness dimensions...'],
-      [7400, 'warn',    '⚑ Vendor mismatch: IBM Quantum in procurement but D-Wave maps better to QUBO portfolio use case'],
-      [8200, 'system',  'Verdict: optimization target is real, timeline is 18–24 months. PQC migration is the urgent quantum action. Creating plan...'],
+      [0,    'system',  'Goal: use quantum computing to rebalance 4,000 investments in real time and beat the current system'],
+      [600,  'scan',    'Is finding the best portfolio mix the kind of math quantum computers are actually better at?'],
+      [1400, 'result',  'Yes. Finding the best combination across thousands of options is a problem quantum is specifically designed to accelerate.'],
+      [2200, 'scan',    'How many assets can today\'s quantum computers actually handle at once?'],
+      [3000, 'finding', 'Problem: today\'s best machines handle about 300 assets. 4,000 assets needs roughly 10x more capacity than currently exists.'],
+      [3800, 'scan',    'Is there a smaller version we could run now to prove the value and prepare for scale?'],
+      [4500, 'result',  'Yes. A 300-asset pilot on D-Wave is feasible within 90 days and would demonstrate real, measurable advantage.'],
+      [5200, 'scan',    'This is sensitive financial data. Who could read it if the wrong people got it in the future?'],
+      [6000, 'finding', 'Problem: no plan to protect against future quantum decryption. Trading records stored today could be read once quantum computers mature in 5-10 years.'],
+      [6700, 'scan',    'Is the team ready to work with quantum systems? Checking skills and vendor selection...'],
+      [7400, 'warn',    'Mismatch: they are buying IBM access but D-Wave is better suited to this type of optimization problem'],
+      [8200, 'system',  'Verdict: the goal is right. The hardware is not ready yet. The data security risk starts today. Creating the plan...'],
     ],
   },
   pharma: {
     name:"NovaBio Research", industry:"Life Sciences",
-    useCase:"Quantum Molecular Simulation", size:"3,200 employees",
-    ask:"Cut protein folding simulation from 6–8 weeks to days using VQE.",
-    discovery:"Molecular simulation is quantum computing's strongest near-term use case. NovaBio's target compounds are 100–500 electrons — VQE's current practical ceiling is ~50 electrons. The path is real but requires a hybrid classical-quantum workflow and a 6-month training investment for the computational chemistry team. The critical gap: no IP protection protocol for submitting proprietary molecular structures to a cloud QPU.",
-    signals:{jobPosts:189,aiRoles:14,stack:["IBM Q Network","Azure Quantum","AWS HPC","Python","Qiskit/PennyLane"],champions:2,compliance:["GxP","FDA 21 CFR Part 11","HIPAA"]},
+    useCase:"Quantum Drug Simulation", size:"3,200 employees",
+    ask:"Use quantum computing to simulate how drug molecules behave and cut 6-8 week experiments down to days.",
+    discovery:"Simulating how molecules interact is one of the best near-term uses for quantum computers, because quantum computers run on the same physics that governs molecules. NovaBio's target drug compounds are more complex than what today's quantum machines can fully handle, but a hybrid approach works: quantum handles the hardest part of the calculation and a regular computer handles the rest. The gap they did not come in asking about: they are sending their secret drug formulas to external cloud computers without any legal protection for their intellectual property.",
+    signals:{jobPosts:189,aiRoles:14,stack:["IBM Q Network","Azure Quantum","AWS HPC","Python","Qiskit"],champions:2,compliance:["GxP","FDA 21 CFR Part 11","HIPAA"]},
     dims:[
-      {name:"Workload Fit",              weight:"2×",  score:78, note:"VQE for molecular simulation is quantum's strongest near-term use case — electron structure calculations are on the roadmap"},
-      {name:"Data & Algorithm Readiness",weight:"1.5×",score:69, note:"Molecular geometry datasets structured; VQE and QSCI algorithms published for 30–50 electron analogs"},
-      {name:"Talent & Quantum Literacy", weight:"2×",  score:52, note:"3 computational chemists with QM/MM background — 6-month quantum chemistry training could bridge to QPU workflows"},
-      {name:"Classical Infrastructure",  weight:"1×",  score:71, note:"DFT and MD simulation baselines well-characterized; hybrid QPU+classical for active space is the architecture"},
-      {name:"Vendor & Access Strategy",  weight:"1×",  score:58, note:"IBM Q Network member and Azure Quantum both available; gate-based QPU (not annealing) is the right fit here"},
-      {name:"Governance & Security",     weight:"1.5×",score:44, note:"No IP protection protocol for QPU submissions — proprietary molecular structures sent to cloud without data classification"},
+      {name:"Is this a quantum-solvable problem?", weight:"2x",  score:78, note:"Simulating how molecules behave at the atomic level is quantum's strongest near-term use case. The physics match is direct."},
+      {name:"Is the data and math ready?",          weight:"1.5x",score:69, note:"Molecular data is well-structured. The quantum algorithms needed for this type of simulation are published and tested on similar molecules."},
+      {name:"Does the team understand quantum?",    weight:"2x",  score:52, note:"3 computational chemists with the right scientific background. 6 months of training would bridge them to working with quantum systems."},
+      {name:"How good is the existing solution?",   weight:"1x",  score:71, note:"Current simulation methods are well-understood. The hybrid approach uses quantum for the hardest part and regular computers for the rest."},
+      {name:"Is the right vendor selected?",        weight:"1x",  score:58, note:"IBM and Microsoft quantum cloud access are both available. Both are the right type of quantum machine for this problem."},
+      {name:"Security and compliance posture",      weight:"1.5x",score:44, note:"Sending proprietary drug candidate molecules to external cloud computers without classifying them or having contractual IP protection in place."},
     ],
     overall:62, status:"conditional",
-    narrative:"Molecular simulation is the clearest near-term case for quantum advantage in any industry. NovaBio's target compounds exceed current VQE limits by 2–10×, but the hybrid path — quantum for the active space, classical for the environment — is established and deployable within 6 months. The blocker they didn't come in asking about: submitting proprietary drug candidate structures to IBM or Azure without IP classification and contractual protection is a competitive risk they're carrying right now.",
+    narrative:"Simulating drug molecules is the clearest near-term opportunity for quantum advantage in any industry. The underlying physics of how electrons behave inside a molecule is exactly what quantum computers are designed to calculate. NovaBio's target compounds are more complex than today's machines can fully handle alone, but a hybrid approach works: quantum handles the hardest part of the calculation and a regular computer handles the rest. This path is deployable within 6 months. The critical gap they did not come in asking about: they are currently sending their proprietary drug formulas to IBM and Microsoft's cloud computers without any legal agreement protecting their IP. That is a competitive risk sitting unmanaged right now.",
     blockers:[
-      "Target compounds (100–500 electrons) exceed current VQE ceiling (~50 electrons) — hybrid active-space approach is the near-term path",
-      "No IP protection protocol for QPU cloud submissions — proprietary molecular structures transmitted without data classification or contractual protection",
-      "Quantum chemistry training needed for 3 computational chemists before they can interpret and validate QPU output",
+      "Target drug molecules are more complex than current quantum machines can fully simulate alone. A hybrid approach combining quantum and regular computers together is the near-term path.",
+      "Secret drug formulas are being sent to IBM and Microsoft's cloud computers without any legal IP protection in place. This is a competitive risk today.",
+      "3 chemists need 6 months of training before they can interpret and validate quantum simulation output.",
     ],
     actions:[
-      {week:"Wk 1–2", owner:"customer", action:"Legal review of IBM Q Network and Azure Quantum data handling contracts — establish IP classification protocol for molecular submissions"},
-      {week:"Wk 3–4", owner:"vp",       action:"Run VQE benchmark on representative 30–50 electron molecules; compare vs. DFT classical baseline"},
-      {week:"Wk 5–6", owner:"vp",       action:"Establish hybrid workflow architecture — VQE for active space, CCSD for environment; validate on analog compounds"},
-      {week:"Wk 7–8", owner:"customer", action:"Enroll 3 computational chemists in 6-week quantum chemistry bridge program (Qiskit+PennyLane curriculum)"},
+      {week:"Wk 1-2", owner:"customer", action:"Legal review of IBM and Microsoft cloud contracts. Establish what IP protections cover proprietary molecular data before any quantum work continues."},
+      {week:"Wk 3-4", owner:"vp",       action:"Run a quantum simulation on a simpler test molecule and compare the result vs. the existing method. Measure accuracy and speed."},
+      {week:"Wk 5-6", owner:"vp",       action:"Set up the hybrid workflow. Quantum handles the core electron calculation. Regular computer handles the surrounding molecular environment."},
+      {week:"Wk 7-8", owner:"customer", action:"Enroll 3 computational chemists in a 6-week quantum simulation training program"},
     ],
     outcomes:[
-      {num:"~50e⁻",   cls:"warn", desc:"current practical VQE limit — your targets are 100–500 electrons; hybrid path bridges the gap"},
-      {num:"24–36mo", cls:"",     desc:"until fault-tolerant quantum advantage for 200+ electron drug compounds at production scale"},
-      {num:"70%",     cls:"",     desc:"faster compound screening at quantum-ready scale — $400M+ per drug candidate cycle"},
+      {num:"Hybrid",  cls:"warn", desc:"approach is the near-term path. Quantum handles the hardest part. Regular computer handles the rest."},
+      {num:"24-36mo", cls:"",     desc:"until quantum computers can fully handle the most complex drug molecules without classical assistance"},
+      {num:"70%",     cls:"",     desc:"faster compound screening at quantum-ready scale, worth $400M+ per drug candidate cycle"},
     ],
     gateTarget:"IBM Q Network",
     gateTasks:[
-      {num:"01", text:"Legal: IP classification protocol for QPU molecular submissions · Assignee: GC + CISO · Due: 7 days"},
-      {num:"02", text:"Schedule VQE benchmark: 30–50 electron analog compound · Assignee: Head of Computational Chemistry · Due: Day 14"},
-      {num:"03", text:"Enroll 3 chemists in quantum chemistry bridge program · Assignee: VP R&D · Due: Day 10"},
+      {num:"01", text:"Legal review of cloud quantum contracts for IP protection. Assignee: General Counsel + CISO. Due: 7 days"},
+      {num:"02", text:"Schedule test simulation on a simpler analog molecule. Assignee: Head of Computational Chemistry. Due: Day 14"},
+      {num:"03", text:"Enroll 3 chemists in quantum simulation training. Assignee: VP R&D. Due: Day 10"},
     ],
     logSteps:[
-      [0,    'system',  'Goal: cut molecular simulation from 6–8 weeks to days — accelerate drug candidate screening pipeline'],
-      [600,  'scan',    'Is molecular simulation a quantum-tractable problem? Checking target compound electron counts...'],
-      [1400, 'result',  'Protein folding and electron structure — this is quantum\'s strongest near-term use case. VQE is the right algorithm class.'],
-      [2200, 'scan',    'Target compound electron count vs. current VQE capability ceiling...'],
-      [3000, 'finding', '⚑ Target compounds are 100–500 electrons — VQE\'s practical ceiling is ~50 electrons on current hardware'],
-      [3700, 'scan',    'Is there a hybrid path? Checking active-space decomposition approaches...'],
-      [4400, 'result',  'Hybrid works: QPU for active space (50e-), classical CCSD for environment — documented in literature, deployable in 6 months'],
-      [5100, 'scan',    'This is proprietary drug discovery data. Checking IP protection for cloud QPU submissions...'],
-      [5900, 'finding', '⚑ No IP classification protocol found — proprietary molecular structures sent to IBM/Azure without contractual IP protection'],
-      [6600, 'scan',    'Team readiness to work with QPU output? Checking computational chemistry skills...'],
-      [7300, 'result',  '3 chemists with QM/MM background — 6-month quantum bridge training is a viable path'],
-      [8100, 'system',  'Verdict: molecular simulation is achievable via hybrid path. IP governance must be resolved first. Creating plan...'],
+      [0,    'system',  'Goal: cut drug molecule simulation from 6-8 weeks to days and accelerate which compounds make it to clinical trials'],
+      [600,  'scan',    'Is simulating how molecules behave something quantum computers are actually better at?'],
+      [1400, 'result',  'Yes. Quantum computers run on the same physics as molecules. This is the strongest near-term use case in any industry.'],
+      [2200, 'scan',    'How complex are NovaBio\'s target drug molecules vs. what today\'s quantum machines can handle?'],
+      [3000, 'finding', 'Problem: target molecules are 2-10x more complex than current machines can fully simulate alone. Hybrid approach is the near-term path.'],
+      [3700, 'scan',    'Does the hybrid approach work? Can quantum handle part of the calculation while regular computers handle the rest?'],
+      [4400, 'result',  'Yes. Quantum handles the electron interactions in the core of the molecule. Regular computers handle the surrounding environment. Deployable in 6 months.'],
+      [5100, 'scan',    'These are secret drug formulas. Where are they being sent when running quantum simulations?'],
+      [5900, 'finding', 'Problem: proprietary drug molecules are being sent to IBM and Microsoft\'s cloud computers with no legal IP protection in the contracts'],
+      [6600, 'scan',    'Is the science team equipped to work with quantum simulation output?'],
+      [7300, 'result',  '3 chemists with the right scientific background. 6 months of training bridges them to interpreting quantum output.'],
+      [8100, 'system',  'Verdict: the use case is real and deployable via hybrid approach. Fix the IP protection gap first. Creating plan...'],
     ],
   },
   energy: {
     name:"GridPulse Energy", industry:"Energy & Utilities",
     useCase:"Quantum Grid Dispatch Optimization", size:"11,400 employees",
-    ask:"Sub-minute grid dispatch optimization for 2,400 nodes — replace 45-minute classical solver.",
-    discovery:"Grid dispatch optimization at this scale is one of the few quantum annealing use cases in production today. D-Wave has three documented energy utility deployments at 1,000–5,000 node scale. The SCADA data is clean, the QUBO formulation is established, and the vendor match is clear. The 30-day plan is about demonstrating advantage in a sandboxed environment — this is a go.",
+    ask:"Decide in real time where electricity should flow across 2,400 grid connection points. Current system takes 45 minutes.",
+    discovery:"Deciding how to route electricity across thousands of grid points is one of the few quantum computing use cases that works in production today. D-Wave's quantum computer, which is specifically designed for this type of optimization problem, has already been deployed at comparable-sized power grids at other utilities. The data is clean, the problem type is a proven match, and the right vendor is clear. This is a go.",
     signals:{jobPosts:623,aiRoles:22,stack:["SCADA","D-Wave Leap","IBM Quantum","Azure","Gurobi"],champions:3,compliance:["NERC CIP","FERC","CISA Quantum Security Directive"]},
     dims:[
-      {name:"Workload Fit",              weight:"2×",  score:82, note:"QUBO-formulated grid dispatch optimization — D-Wave has production deployments at comparable 1,000–5,000 node scales"},
-      {name:"Data & Algorithm Readiness",weight:"1.5×",score:79, note:"SCADA data clean and time-stamped; QUBO encoding for 2,400-node dispatch established in published literature"},
-      {name:"Talent & Quantum Literacy", weight:"2×",  score:61, note:"Strong optimization engineers; 2 staff attended D-Wave training; quantum team formation underway"},
-      {name:"Classical Infrastructure",  weight:"1×",  score:83, note:"Gurobi baseline at 45min well-characterized and documented — quantum advantage is measurable from day 1"},
-      {name:"Vendor & Access Strategy",  weight:"1×",  score:86, note:"D-Wave Advantage is the right hardware class for QUBO dispatch; IBM Quantum access available for hybrid complement"},
-      {name:"Governance & Security",     weight:"1.5×",score:55, note:"NERC CIP strong; no CISA quantum security directive response plan yet — not a deployment blocker but time-sensitive"},
+      {name:"Is this a quantum-solvable problem?", weight:"2x",  score:82, note:"Routing electricity across a grid is exactly the type of optimization problem D-Wave's quantum machine is built for. It is already deployed for this at other utilities today."},
+      {name:"Is the data and math ready?",          weight:"1.5x",score:79, note:"Grid sensor data is clean and time-stamped. The mathematical format needed to run this on a quantum computer is established in published research."},
+      {name:"Does the team understand quantum?",    weight:"2x",  score:61, note:"Strong optimization engineers on staff. 2 people have already attended D-Wave training. The quantum team is forming."},
+      {name:"How good is the existing solution?",   weight:"1x",  score:83, note:"Current 45-minute system is well-documented. Quantum advantage is directly measurable from day one of the pilot."},
+      {name:"Is the right vendor selected?",        weight:"1x",  score:86, note:"D-Wave is the right choice for this exact problem. IBM quantum access is also available for complementary work."},
+      {name:"Security and compliance posture",      weight:"1.5x",score:55, note:"Power grid security compliance is strong. A federal quantum security response plan has not been filed yet. Not a pilot blocker but required before full production scale."},
     ],
     overall:74, status:"ready",
-    narrative:"Grid dispatch optimization is one of quantum annealing's proven production use cases. The 2,400-node SCADA dataset is clean, the problem maps directly to D-Wave's Advantage architecture, and sub-2-minute solve times are documented for comparable grid sizes. This is a deployment-ready quantum project. The only open item is a CISA quantum security response plan — not a blocker for the grid optimization pilot, but it should run in parallel.",
+    narrative:"Routing electricity across a grid is one of a handful of quantum computing use cases that is in real production today. D-Wave's quantum machine, which works by finding the optimal answer across millions of combinations simultaneously, has been deployed at other power utilities for grids of comparable size. GridPulse's data is clean, the problem maps directly to what D-Wave's hardware is designed for, and comparable deployments have cut solve time from 45 minutes to under 2 minutes. This is a deployment-ready project. The only open item is a federal quantum security filing. It does not block the pilot but should run in parallel.",
     blockers:[
-      "CISA quantum security directive response plan not yet scoped — required by regulators in parallel with any quantum deployment",
+      "A federal quantum security response plan has not been filed yet. Required before full production scale. Not a blocker for the initial pilot.",
     ],
     actions:[
-      {week:"Wk 1–2", owner:"vp",       action:"Set up D-Wave Advantage Leap access; encode 2,400-node SCADA dispatch problem in QUBO format"},
-      {week:"Wk 3–4", owner:"vp",       action:"Run sandboxed benchmark — quantum vs. Gurobi on 500-node subset; measure solve time and constraint satisfaction"},
-      {week:"Wk 5–6", owner:"vp",       action:"Expand to full 2,400-node problem; validate dispatch quality with grid operations team in parallel simulation"},
-      {week:"Wk 7–8", owner:"customer", action:"CISA quantum security directive response — scope and assign with cybersecurity team; submit acknowledgment to FERC"},
+      {week:"Wk 1-2", owner:"vp",       action:"Get access to D-Wave's quantum computer and format the grid routing problem so the machine can process it"},
+      {week:"Wk 3-4", owner:"vp",       action:"Run a head-to-head test: quantum computer vs. current 45-minute system on a portion of the grid. Measure speed and answer quality."},
+      {week:"Wk 5-6", owner:"vp",       action:"Expand to the full 2,400-node grid. Run both systems in parallel and have the grid operations team validate the quantum result."},
+      {week:"Wk 7-8", owner:"customer", action:"File the federal quantum security response plan. Assign to the cybersecurity team and submit acknowledgment to regulators."},
     ],
     outcomes:[
-      {num:"<2min",   cls:"",    desc:"grid dispatch solve time vs. 45-minute classical — sub-minute in sandboxed benchmarks for comparable grid sizes"},
-      {num:"$80–120M",cls:"",    desc:"annual grid efficiency gains at production scale — plus 12% curtailment reduction"},
-      {num:"30 days", cls:"",    desc:"to proof of quantum advantage in sandbox — fastest deployment path in this assessment set"},
+      {num:"<2min",   cls:"",    desc:"to find the optimal grid dispatch vs. the current 45 minutes. Sub-minute achieved in tests at comparable grid sizes."},
+      {num:"$80-120M",cls:"",    desc:"annual efficiency gains at full production scale, plus 12% reduction in wasted electricity"},
+      {num:"30 days", cls:"",    desc:"to prove quantum advantage in a controlled test before committing to full deployment"},
     ],
     gateTarget:"D-Wave Leap",
     gateTasks:[
-      {num:"01", text:"Provision D-Wave Advantage Leap access · Assignee: Head of Grid Optimization · Due: 3 days"},
-      {num:"02", text:"Schedule QUBO encoding workshop: SCADA dispatch problem · Assignee: Quantum Team Lead · Due: Day 7"},
-      {num:"03", text:"Open CISA quantum security response workstream · Assignee: CISO · Due: Day 14"},
+      {num:"01", text:"Provision D-Wave quantum computer access. Assignee: Head of Grid Optimization. Due: 3 days"},
+      {num:"02", text:"Schedule grid problem formatting workshop. Assignee: Quantum Team Lead. Due: Day 7"},
+      {num:"03", text:"Assign federal quantum security response filing. Assignee: CISO. Due: Day 14"},
     ],
     logSteps:[
-      [0,    'system',  'Goal: sub-minute grid dispatch optimization for 2,400 nodes — replace 45-minute Gurobi solver'],
-      [600,  'scan',    'What type of optimization problem is this? Checking SCADA data structure and constraint class...'],
-      [1300, 'result',  'QUBO-formulated dispatch optimization — this is a quantum annealing target, not gate-based QPU'],
-      [2000, 'scan',    'D-Wave production deployments at comparable node counts? Checking energy utility case studies...'],
-      [2700, 'result',  'D-Wave has 3 documented energy utility deployments at 1,000–5,000 node scale — directly comparable'],
-      [3400, 'scan',    '45-minute Gurobi baseline vs. D-Wave Advantage: checking published benchmark data...'],
-      [4100, 'result',  'Sub-2-minute solve demonstrated for 2,000-node grid equivalents in peer-reviewed literature — advantage is verified'],
-      [4800, 'scan',    'SCADA data quality and QUBO encoding feasibility...'],
-      [5400, 'result',  'SCADA data is clean and time-stamped — QUBO encoding is established; no data preparation blockers found'],
-      [6000, 'scan',    'Checking NERC CIP compliance and CISA quantum security posture...'],
-      [6700, 'warn',    '⚑ No CISA quantum security directive response plan on file — not a pilot blocker, but required before production scale'],
-      [7400, 'scan',    'Vendor match: D-Wave vs. IBM Quantum for this workload?'],
-      [8000, 'system',  'Verdict: deployment-ready quantum use case. 30-day sandbox proof, then production. Creating plan now...'],
+      [0,    'system',  'Goal: decide where electricity flows across 2,400 grid points in real time and replace the current 45-minute system'],
+      [600,  'scan',    'Is routing electricity across a grid the kind of optimization problem quantum computers are built for?'],
+      [1300, 'result',  'Yes. Finding the best flow across thousands of connected points is exactly what D-Wave\'s quantum machine is designed to do.'],
+      [2000, 'scan',    'Has D-Wave actually been deployed at power companies with grids this size?'],
+      [2700, 'result',  'D-Wave has 3 documented energy utility deployments at comparable grid sizes. These are production systems, not pilots.'],
+      [3400, 'scan',    'What do the head-to-head benchmarks show at this scale?'],
+      [4100, 'result',  'Under 2 minutes demonstrated for comparable grid sizes in peer-reviewed research. The advantage is verified and measurable.'],
+      [4800, 'scan',    'Is the grid sensor data clean and ready to feed into a quantum computer?'],
+      [5400, 'result',  'Grid sensor data is clean, time-stamped, and formatted correctly. No data preparation work needed before the pilot.'],
+      [6000, 'scan',    'Any regulatory requirements specific to deploying quantum computing on power grid infrastructure?'],
+      [6700, 'warn',    'Note: a federal quantum security response plan has not been filed yet. Not a blocker for the pilot but required before full production scale.'],
+      [7400, 'scan',    'Is D-Wave the right choice, or would a different quantum computer work better here?'],
+      [8000, 'system',  'Verdict: this is a deployment-ready quantum use case. 30-day pilot, then full production. Creating plan...'],
     ],
   },
   logistics: {
     name:"Nexus Freight", industry:"Logistics & Transport",
-    useCase:"Quantum Vehicle Routing (50K nodes)", size:"2,800 employees",
-    ask:"Solve a 50,000-node vehicle routing problem that classical solvers can't optimize within 10% of optimal.",
-    discovery:"50,000-node VRP is not a near-term quantum problem. It requires millions of error-corrected logical qubits — a minimum 15–20 year horizon. The right path is aggressive quantum-inspired classical hybrid optimization, available today. Quantum investment now would produce no measurable advantage and waste 2–3 years of optimization resources.",
+    useCase:"Quantum Route Optimization (50,000 stops)", size:"2,800 employees",
+    ask:"Find better routes for 50,000 delivery stops across 3,000 trucks. Current systems cannot get within 10% of perfect.",
+    discovery:"The ask is real. Finding better routes across 50,000 stops is a genuinely hard math problem. The issue is timing. Solving this problem at that scale requires a quantum computer with millions of reliable processing units. The best machines today have a few thousand. No quantum computer on any vendor's roadmap will reach that scale in under 15 years. The practical answer is a quantum-inspired tool: software that borrows ideas from quantum physics without needing actual quantum hardware. It is available today and would close 90% of the gap within 12-18 months.",
     signals:{jobPosts:178,aiRoles:9,stack:["Oracle TMS","SAP","Python","Google OR-Tools","Excel"],champions:1,compliance:["DOT","FMCSA"]},
     dims:[
-      {name:"Workload Fit",              weight:"2×",  score:15, note:"50,000-node VRP requires millions of error-corrected logical qubits — 15–20 year horizon minimum; no near-term quantum path"},
-      {name:"Data & Algorithm Readiness",weight:"1.5×",score:44, note:"Route data structured; QUBO encoding for 50K-node VRP is intractable at any near-term qubit count"},
-      {name:"Talent & Quantum Literacy", weight:"2×",  score:31, note:"No quantum expertise on staff; classical OR team strong — this is an asset for the quantum-inspired hybrid approach"},
-      {name:"Classical Infrastructure",  weight:"1×",  score:71, note:"Google OR-Tools baseline documented — quantum-inspired annealing can improve on this within 90 days"},
-      {name:"Vendor & Access Strategy",  weight:"1×",  score:22, note:"No QPU vendor currently offers hardware capable of handling this workload at near-term scale — wrong time to procure"},
-      {name:"Governance & Security",     weight:"1.5×",score:48, note:"Basic security posture; no quantum-specific concerns at this stage — focus is on correct problem framing first"},
+      {name:"Is this a quantum-solvable problem?", weight:"2x",  score:15, note:"50,000-stop routing at this scale requires quantum hardware that is at minimum 15-20 years away. No near-term quantum path exists for this problem size."},
+      {name:"Is the data and math ready?",          weight:"1.5x",score:44, note:"Route data is structured and usable. But the mathematical format required would need millions of quantum processing units, far beyond any near-term machine."},
+      {name:"Does the team understand quantum?",    weight:"2x",  score:31, note:"No quantum knowledge on staff. But there is a strong routing optimization team, which is exactly the right starting point for the quantum-inspired approach."},
+      {name:"How good is the existing solution?",   weight:"1x",  score:71, note:"Current routing tool is well-documented. Quantum-inspired software can demonstrably improve on it within 90 days without any quantum hardware."},
+      {name:"Is the right vendor selected?",        weight:"1x",  score:22, note:"No quantum computer vendor currently offers hardware that could handle this problem size. This is the wrong time to sign any quantum procurement contract."},
+      {name:"Security and compliance posture",      weight:"1.5x",score:48, note:"Basic security in place. No quantum-specific concerns at this scale. The priority is getting the problem framing right before anything else."},
     ],
     overall:32, status:"pause",
-    narrative:"Nexus Freight came asking for quantum to solve what their classical solvers can't. The discovery finding is a hard stop: 50,000-node VRP requires millions of error-corrected logical qubits and a 15–20 year hardware horizon. No QPU in existence or on any vendor roadmap can touch this problem at near-term scale. The right path is quantum-inspired classical hybrid optimization — D-Wave Leap's hybrid solver handles sub-500-node subproblems today and would close the 10% gap within 12–18 months without waiting for fault-tolerant quantum.",
+    narrative:"Nexus Freight came asking for quantum to solve what their current systems cannot. The math checks out: finding the best routes across 50,000 stops with 3,000 trucks is genuinely one of the hardest optimization problems in the world. The issue is that solving it at this scale requires a quantum computer with millions of reliable processing units. The best machines today have a few thousand. No vendor has this on their roadmap in under 15 years. The right answer is a quantum-inspired routing tool: software that uses ideas from quantum physics without needing actual quantum hardware. It is available today, runs on regular computers, and would bring the current 10% gap down to under 5% within 12-18 months. Buying quantum hardware now would waste 2-3 years and produce nothing measurable.",
     blockers:[
-      "50,000-node VRP is 1,000× beyond current QPU limits — no quantum computer in existence or roadmap can tackle this in under 15 years",
-      "Classical hybrid optimization (quantum-inspired annealing + OR decomposition) would outperform any near-term QPU by orders of magnitude",
-      "Quantum investment now delays the actual solution — the 10% gap is closable today with available tools",
+      "Routing 50,000 stops requires quantum hardware that simply does not exist yet. No machine on any vendor's roadmap can handle this in under 15 years.",
+      "Quantum-inspired routing software runs on regular computers and would close the 10% gap today. Buying quantum hardware now delays the actual solution.",
+      "Investing in quantum hardware now produces no measurable improvement for 15+ years. The gap is closable with tools that are available right now.",
     ],
     actions:[
-      {week:"Month 1–2", owner:"vp",       action:"Deploy quantum-inspired hybrid: D-Wave Leap hybrid solver for sub-500-node subproblems decomposed from the 50K network"},
-      {week:"Month 2–3", owner:"vp",       action:"Benchmark quantum-inspired vs. current OR-Tools baseline — target: within 5% of optimal on representative routes"},
-      {week:"Month 3–4", owner:"customer", action:"Build quantum literacy program for OR team — focus on 2028–2030 fault-tolerant hardware timeline, not near-term deployment"},
-      {week:"2028",      owner:"customer", action:"Re-run quantum readiness assessment when fault-tolerant QPUs publish verified VRP benchmarks at >5,000 nodes"},
+      {week:"Month 1-2", owner:"vp",       action:"Deploy quantum-inspired routing software. It breaks the 50,000-stop problem into smaller chunks it can solve optimally, then combines the results."},
+      {week:"Month 2-3", owner:"vp",       action:"Run head-to-head: quantum-inspired vs. current routing system. Target getting within 5% of optimal on real routes."},
+      {week:"Month 3-4", owner:"customer", action:"Build a quantum education program for the routing team focused on what the hardware will realistically be able to do by 2028-2030"},
+      {week:"2028",      owner:"customer", action:"Re-run this assessment. Revisit quantum hardware once machines can demonstrably handle problems with more than 5,000 stops."},
     ],
     outcomes:[
-      {num:"15–20yr",  cls:"red",  desc:"until 50K-node VRP is quantum-tractable — no near-term QPU path exists at this problem size"},
-      {num:"12–18mo",  cls:"warn", desc:"to meaningful improvement using quantum-inspired classical hybrid — available today, no QPU needed"},
-      {num:"<5%",      cls:"",     desc:"gap to optimal achievable with hybrid OR decomposition + quantum-inspired annealing on sub-problems"},
+      {num:"15-20yr",  cls:"red",  desc:"until a quantum computer can actually solve a 50,000-stop routing problem. No hardware path exists at this scale today."},
+      {num:"12-18mo",  cls:"warn", desc:"to meaningful improvement using quantum-inspired software. Available now. Runs on regular computers. No quantum hardware needed."},
+      {num:"<5%",      cls:"",     desc:"gap to optimal is achievable with quantum-inspired routing vs. the current 10% gap"},
     ],
     gateTarget:"Oracle TMS",
     gateTasks:[
-      {num:"01", text:"Create task: 'Quantum-inspired hybrid OR pilot' · Assignee: Head of Optimization · Due: 10 days"},
-      {num:"02", text:"D-Wave Leap hybrid evaluation: 500-node sub-problem decomposition · Assignee: Senior OR Engineer · Due: Day 14"},
-      {num:"03", text:"Flag: defer QPU procurement — reopen in 2028 when fault-tolerant benchmarks are published · Assignee: CTO · Due: 5 days"},
+      {num:"01", text:"Start quantum-inspired routing pilot. Assignee: Head of Optimization. Due: 10 days"},
+      {num:"02", text:"Evaluate quantum-inspired solver on a representative set of real routes. Assignee: Senior Routing Engineer. Due: Day 14"},
+      {num:"03", text:"Defer any quantum hardware procurement. Reopen evaluation in 2028. Assignee: CTO. Due: 5 days"},
     ],
     logSteps:[
-      [0,    'system',  'Goal: solve 50,000-node VRP within 10% of optimal — replace classical solver ceiling'],
-      [600,  'scan',    'What qubit count does a 50,000-node VRP require? Checking QUBO variable mapping...'],
-      [1300, 'finding', '⚑ 50,000-node VRP encodes to ~50,000+ QUBO variables — requires millions of logical qubits with error correction'],
-      [2000, 'scan',    'What is the current QPU scale ceiling? Checking IBM, D-Wave, IonQ, Google roadmaps...'],
-      [2800, 'finding', '⚑ Best available hardware: ~1,000-5,000 noisy physical qubits — 50K-node VRP is 1,000× beyond any near-term roadmap'],
-      [3600, 'scan',    'Is there a quantum-inspired path that closes the 10% gap without waiting for fault-tolerant quantum?'],
-      [4400, 'result',  'D-Wave Leap hybrid solver handles sub-500-node subproblems today — network decomposition makes this tractable within 90 days'],
-      [5100, 'scan',    'Classical OR-Tools baseline characterized? Checking current solver performance...'],
-      [5800, 'result',  'Google OR-Tools at 7–12% above optimal on representative routes — quantum-inspired hybrid targets <5% gap'],
-      [6500, 'scan',    'Is the OR team equipped to implement the hybrid decomposition approach?'],
-      [7100, 'result',  'Strong classical OR team — quantum literacy gap is manageable with 2028-horizon education program'],
-      [8000, 'system',  'Verdict: wrong problem, wrong time for QPU. Quantum-inspired hybrid closes the gap today. See the path below.'],
+      [0,    'system',  'Goal: get within 10% of perfect routing for 50,000 delivery stops across 3,000 trucks'],
+      [600,  'scan',    'Is routing 50,000 stops a problem that quantum computers can actually solve better?'],
+      [1300, 'finding', 'Problem: yes, but solving it at this scale requires a quantum computer with millions of reliable processing units. Today\'s best machines have a few thousand.'],
+      [2000, 'scan',    'What does the hardware roadmap look like? When will quantum computers reach this scale?'],
+      [2800, 'finding', 'Problem: no vendor, IBM, D-Wave, Google, or IonQ, has hardware that can handle this problem size on any roadmap under 15 years'],
+      [3600, 'scan',    'Is there a way to get most of the benefit without waiting 15 years?'],
+      [4400, 'result',  'Yes. Quantum-inspired routing software runs on regular computers, uses ideas from quantum physics, and handles sub-problems of this scale today.'],
+      [5100, 'scan',    'How does the current routing system perform? Is there a documented baseline to beat?'],
+      [5800, 'result',  'Current system runs 7-12% above optimal on representative routes. Quantum-inspired software targets below 5%.'],
+      [6500, 'scan',    'Is the routing team equipped to implement the quantum-inspired approach?'],
+      [7100, 'result',  'Strong routing optimization team on staff. No quantum knowledge needed for the quantum-inspired approach.'],
+      [8000, 'system',  'Verdict: real quantum hardware is 15 years away for this problem. Quantum-inspired software closes the gap today. See the path below.'],
     ],
   },
 };
@@ -586,7 +586,7 @@ function approveGate(){
   if(gate)gate.remove();
   const logBody=document.getElementById('logBody');
   const sc=SCENARIOS[selected];
-  addLog('approved',`✓ Gate approved — ${sc.gateTasks.length} tasks written to ${sc.gateTarget}`,logBody);
+  addLog('approved',`Approved. ${sc.gateTasks.length} tasks written to ${sc.gateTarget}`,logBody);
   timers.push(setTimeout(()=>addLog('system','Assessment complete.',logBody),500));
   timers.push(setTimeout(()=>{document.getElementById('resetBtn').hidden=false;},700));
   renderScorecard();
@@ -598,26 +598,26 @@ function renderScorecard(){
   const sc=SCENARIOS[selected];
   const sb=document.getElementById('scoreBody');
   const statusMap={
-    ready:{label:'Deployment Ready',cls:'status-ready'},
-    conditional:{label:'Conditional Readiness',cls:'status-conditional'},
-    pause:{label:'Wrong Time — Redirect Required',cls:'status-pause'},
+    ready:{label:'Ready to Deploy',cls:'status-ready'},
+    conditional:{label:'Conditional — Blockers to Resolve First',cls:'status-conditional'},
+    pause:{label:'Not the Right Time — Redirect Required',cls:'status-pause'},
   };
   const st=statusMap[sc.status];
   const isPause=sc.status==='pause';
 
   sb.innerHTML=`
     ${isPause?`<div class="pause-banner" id="pauseBanner">
-      <div class="pause-banner-title"><svg width="15" height="15" viewBox="0 0 14 14" fill="none"><path d="M7 1L1 12h12L7 1z" stroke="#FF5F57" stroke-width="1.5" stroke-linejoin="round"/><path d="M7 5.5v3M7 10v.5" stroke="#FF5F57" stroke-width="1.5" stroke-linecap="round"/></svg> QPU Investment Not Recommended at This Scale</div>
-      <div class="pause-banner-body">The problem is real. The quantum hardware for it doesn't exist yet. Quantum-inspired classical hybrid is available now and will close the gap — no QPU needed for 12–18 months.</div>
+      <div class="pause-banner-title"><svg width="15" height="15" viewBox="0 0 14 14" fill="none"><path d="M7 1L1 12h12L7 1z" stroke="#FF5F57" stroke-width="1.5" stroke-linejoin="round"/><path d="M7 5.5v3M7 10v.5" stroke="#FF5F57" stroke-width="1.5" stroke-linecap="round"/></svg> Do Not Invest in Quantum Hardware for This Use Case Yet</div>
+      <div class="pause-banner-body">The problem is real. The quantum hardware for it does not exist yet. Quantum-inspired software running on regular computers closes the gap today and no quantum hardware is needed for 12-18 months.</div>
     </div>`:''}
     <div class="outcome-block" id="outcomeBlock">
-      <div class="outcome-label">${isPause?'What happens if you invest in QPU now':'What to expect once you proceed'}</div>
+      <div class="outcome-label">${isPause?'What happens if you buy quantum hardware now':'What to expect once you proceed'}</div>
       <div class="outcome-row">
         ${sc.outcomes.map(o=>`<div class="outcome-item"><div class="outcome-num${o.cls?' '+o.cls:''}">${o.num}</div><div class="outcome-desc">${o.desc}</div></div>`).join('')}
       </div>
     </div>
     <div class="narrative-block${isPause?' pause-narrative':''}" id="narrativeBlock">
-      <div class="narrative-label">${isPause?'Discovery finding':'What we actually found'}</div>
+      <div class="narrative-label">${isPause?'What we found':'What we actually found'}</div>
       ${sc.narrative}
     </div>
     <div class="overall-row" id="overallRow">
@@ -629,14 +629,14 @@ function renderScorecard(){
         <div style="margin-top:8px"><span class="status-badge ${st.cls}">${st.label}</span></div>
       </div>
     </div>
-    <div class="dims-label">Dimension breakdown <span style="font-weight:400;text-transform:none;letter-spacing:0;color:var(--fg-3)">(Workload Fit + Talent weighted 2×; Governance + Algorithm Readiness 1.5×)</span></div>
+    <div class="dims-label">How we scored it <span style="font-weight:400;text-transform:none;letter-spacing:0;color:var(--fg-3)">(Problem fit and team readiness weighted 2x; security and data readiness weighted 1.5x)</span></div>
     <div id="dimsContainer"></div>
     <div class="blockers-section" id="blockersSection">
-      <div class="section-title-sm">${isPause?'Why QPU investment fails here':'Top blockers'}</div>
+      <div class="section-title-sm">${isPause?'Why quantum hardware does not work here':'What needs to be fixed first'}</div>
       ${sc.blockers.map(b=>`<div class="blocker-item"><div class="blocker-dot"></div><div>${b}</div></div>`).join('')}
     </div>
     <div class="actions-section${isPause?' path':''}" id="actionsSection">
-      <div class="section-title-sm">${isPause?'Right path to quantum value (hybrid-first)':'30-day plan · who does what'}</div>
+      <div class="section-title-sm">${isPause?'The right path to quantum value':'30-day plan and who does what'}</div>
       <div class="action-legend">
         <span class="action-legend-item"><span class="action-owner vp" style="margin:0">US</span> Velvet Protocol</span>
         <span class="action-legend-item"><span class="action-owner customer" style="margin:0">YOU</span> ${sc.name}</span>
@@ -661,7 +661,7 @@ function renderScorecard(){
     row.className='dim-row';
     row.innerHTML=`
       <div class="dim-top">
-        <span class="dim-name">${d.name}<span class="dim-weight">${d.weight}</span></span>
+        <span class="dim-name">${d.name}<span class="dim-weight"> ${d.weight}</span></span>
         <span class="dim-score-num">${d.score}</span>
       </div>
       <div class="bar-track"><div class="bar-fill ${barClass(d.score)}" id="bar${i}"></div></div>
