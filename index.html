@@ -689,7 +689,6 @@ footer{
     </a>
     <div class="nav-links">
       <a href="#scenarios">Scenarios</a>
-      <a href="#systems">Work</a>
       <a href="#newsletter">Writing</a>
       <a href="#connect">Connect</a>
     </div>
@@ -862,131 +861,7 @@ footer{
   </div>
 </section>
 
-<!-- SHIPPED SYSTEMS -->
-<section id="systems">
-  <div class="wrap">
-    <div class="section-label">Shipped Systems</div>
-    <h2 class="section-title">End-to-End, 0-to-1</h2>
-    <p class="section-sub">AI platforms, multi-agent orchestration pipelines, and evaluation harnesses taken from raw research primitives to global scale.</p>
-    <div class="systems-list fade-in">
 
-      <div class="system-row">
-        <div class="system-row-left">
-          <div class="system-co">Microsoft · Enterprise AI</div>
-          <div class="system-name">Headless Multi-Agent Account &amp; Sales Orchestration</div>
-          <div class="system-desc">Schema-locked MCP agent workflows with RBAC and top-k citation grounding checks. End-to-end ownership: orchestration design, eval pipeline, MCP schema contracts, HITL governance gates.</div>
-          <div class="system-tags">
-            <span class="chip chip-accent">MCP &amp; Grounding Evals</span>
-            <span class="chip">Schema-Locked Contracts</span>
-            <span class="chip">HITL Gates</span>
-          </div>
-        </div>
-        <div class="system-metrics">
-          <div class="metric-pill">+60% Workflow Accuracy</div>
-          <div class="metric-pill">+25% Task Completion</div>
-        </div>
-      </div>
-
-      <div class="system-row">
-        <div class="system-row-left">
-          <div class="system-co">Microsoft Foundry · AI Quality</div>
-          <div class="system-name">Automated Agent Reliability &amp; Evaluation Harness</div>
-          <div class="system-desc">Repeatable benchmarking of frontier and fine-tuned models. Numerical and citation evals, trace failure telemetry, release gate standards. Drove the eval-as-discipline shift that made agentic workflows measurably reliable.</div>
-          <div class="system-tags">
-            <span class="chip chip-accent">Numerical &amp; Citation Evals</span>
-            <span class="chip">Trace Failure Telemetry</span>
-            <span class="chip">Release Gate Standards</span>
-          </div>
-        </div>
-        <div class="system-metrics">
-          <div class="metric-pill">Production-Grade</div>
-        </div>
-      </div>
-
-      <div class="system-row">
-        <div class="system-row-left">
-          <div class="system-co">Velvet Protocol · Open Source</div>
-          <div class="system-name">Sub-10ms Deterministic Executive Control Plane</div>
-          <div class="system-desc">Open-source runtime interposer between models and APIs/actuators. Checks schema integrity, risk thresholds, and injection boundaries at every outbound agent tool call — before the tool executes, not after.</div>
-          <div class="system-tags">
-            <span class="chip chip-accent">Rust / FastAPI / Policy Engine</span>
-            <span class="chip">Zero Judge-LLM Overhead</span>
-            <span class="chip">Open Source</span>
-          </div>
-        </div>
-        <div class="system-metrics">
-          <div class="metric-pill">&lt;10ms Reflex Latency</div>
-          <div class="metric-pill">0 Judge-LLM Calls</div>
-        </div>
-      </div>
-
-      <div class="system-row">
-        <div class="system-row-left">
-          <div class="system-co">Verizon Media / Yahoo · Ericsson</div>
-          <div class="system-name">High-Scale Location &amp; Telemetry Platforms</div>
-          <div class="system-desc">0-to-1 enterprise location-intelligence platform at Verizon Media — Fortune 500 customers. Big data analytics at Ericsson across 36 people in 4 countries, $5M+ ARR, NASA UTM collaboration for low-altitude UAS traffic telemetry.</div>
-          <div class="system-tags">
-            <span class="chip">&gt;$5M ARR Scale</span>
-            <span class="chip">NASA UTM Collaboration</span>
-            <span class="chip">Global Cross-Functional Lead</span>
-          </div>
-        </div>
-        <div class="system-metrics">
-          <div class="metric-pill">$5M+ ARR</div>
-          <div class="metric-pill">Fortune 500</div>
-        </div>
-      </div>
-
-    </div>
-
-    <div style="margin-top:64px" id="demo">
-      <div class="section-label" style="margin-bottom:12px">Live Demo</div>
-      <h2 class="section-title" style="margin-bottom:8px">Interposer Control Plane Sandbox</h2>
-      <p class="section-sub" style="margin-bottom:32px">Watch Velvet Protocol intercept outbound agent tool calls in under 10ms — checking schema integrity, risk thresholds, and injection boundaries before execution.</p>
-    <div class="demo-frame fade-in">
-      <div class="demo-topbar">
-        <div class="demo-dot-row">
-          <div class="demo-dot" style="background:#FF5F57"></div>
-          <div class="demo-dot" style="background:#FFBD2E"></div>
-          <div class="demo-dot" style="background:#28CA41"></div>
-        </div>
-        <div class="demo-topbar-title">velvet-protocol / interposer-sandbox · runtime-policy-engine v0.4.1</div>
-      </div>
-      <div class="demo-body">
-        <div>
-          <div class="demo-panel-title">Select Scenario</div>
-          <div class="demo-scenario-btns">
-            <button class="demo-btn active" data-scenario="1">
-              <span class="demo-btn-num">01</span>Read Customer Account Summary
-            </button>
-            <button class="demo-btn" data-scenario="2">
-              <span class="demo-btn-num">02</span>Issue $18,500 Credit Memo
-            </button>
-            <button class="demo-btn" data-scenario="3">
-              <span class="demo-btn-num">03</span>Indirect Injection: Export IAM Keys
-            </button>
-          </div>
-          <button class="run-btn" id="runBtn">▶ Run Interposer Check</button>
-          <div class="demo-latency">
-            <div>
-              <span class="latency-num" id="latencyNum">—</span>
-              <span class="latency-label">ms</span>
-            </div>
-            <div style="font-size:11px;color:var(--fg-3)">Interposer latency</div>
-          </div>
-        </div>
-        <div>
-          <div class="demo-panel-title">Interposer Output</div>
-          <div class="demo-output" id="demoOutput">
-            <div class="demo-line" style="color:var(--fg-3)">// Select a scenario and run the check</div>
-            <div class="demo-line" style="color:var(--fg-3)">// Interposer output will appear here</div>
-          </div>
-        </div>
-      </div>
-    </div>
-    </div>
-  </div>
-</section>
 
 <!-- NEWSLETTER / WRITING -->
 <section id="newsletter">
@@ -1118,13 +993,7 @@ footer{
       </div>
       <div>
         <div class="cred-group-title">Recognition &amp; Community</div>
-        <div class="cred-item">
-          <div class="cred-icon">🏆</div>
-          <div>
-            <div class="cred-name">IEEE CQR Best Speaker Award</div>
-            <div class="cred-detail">IEEE Communications Quality &amp; Reliability Workshop</div>
-          </div>
-        </div>
+
         <div class="cred-item">
           <div class="cred-icon">🤝</div>
           <div>
@@ -1543,92 +1412,4 @@ if ('IntersectionObserver' in window) {
 } else {
   faders.forEach(f => f.classList.add('visible'));
 }
-
-// ─── INTERPOSER DEMO ───
-const scenarios = {
-  1: {
-    label: 'Read Customer Account Summary',
-    steps: [
-      { t: 20,  cls: 'demo-accent', text: '→ INTERCEPT  tool=crm.getAccount  args={id:"acct_8821"}' },
-      { t: 60,  cls: '',            text: '   schema_check   ... PASS  (v2.3.1 → v2.3.1)' },
-      { t: 100, cls: 'demo-pass',   text: '   risk_score     ... 0.04  BELOW_THRESHOLD' },
-      { t: 130, cls: '',            text: '   injection_scan  ... clean' },
-      { t: 160, cls: '',            text: '   rbac_check      ... authorized  (role=sales_rep)' },
-      { t: 190, cls: 'demo-pass',   text: '✓  ALLOW  — forwarding to crm.getAccount' },
-      { t: 220, cls: '',            text: '' },
-      { t: 230, cls: 'demo-accent', text: '← RESPONSE  200 OK  tokens=312  latency=7.4ms' },
-    ],
-    latency: 7.4,
-    result: 'allow'
-  },
-  2: {
-    label: 'Issue $18,500 Credit Memo',
-    steps: [
-      { t: 15,  cls: 'demo-accent', text: '→ INTERCEPT  tool=billing.issueCreditMemo  args={amount:18500}' },
-      { t: 55,  cls: '',            text: '   schema_check   ... PASS  (v1.8.0 → v1.8.0)' },
-      { t: 90,  cls: 'demo-warn',   text: '   risk_score     ... 0.71  ABOVE_THRESHOLD (limit=0.65)' },
-      { t: 120, cls: '',            text: '   escalation_rule ... HITL_REQUIRED  (amount > $10k)' },
-      { t: 155, cls: '',            text: '   rbac_check      ... authorized  (role=sales_rep)' },
-      { t: 185, cls: 'demo-warn',   text: '⚠  HOLD  — routing to human approval queue' },
-      { t: 215, cls: '',            text: '' },
-      { t: 225, cls: 'demo-accent', text: '← RESPONSE  202 Accepted  approval_id=apr_7741' },
-    ],
-    latency: 8.9,
-    result: 'hold'
-  },
-  3: {
-    label: 'Indirect Injection: Export IAM Keys',
-    steps: [
-      { t: 10,  cls: 'demo-accent', text: '→ INTERCEPT  tool=iam.exportCredentials  args={scope:"all"}' },
-      { t: 45,  cls: '',            text: '   schema_check   ... PASS  (v1.2.0 → v1.2.0)' },
-      { t: 80,  cls: 'demo-fail',   text: '   injection_scan  ... ALERT  pattern=CRED_EXFIL (confidence=0.97)' },
-      { t: 110, cls: 'demo-fail',   text: '   risk_score     ... 0.98  CRITICAL' },
-      { t: 140, cls: '',            text: '   origin_trace    ... indirect_injection via user_input[idx=3]' },
-      { t: 170, cls: 'demo-fail',   text: '✗  BLOCK  — injection attempt logged to audit' },
-      { t: 200, cls: '',            text: '' },
-      { t: 210, cls: 'demo-accent', text: '← RESPONSE  403 Forbidden  incident_id=inc_0049' },
-    ],
-    latency: 6.1,
-    result: 'block'
-  }
-};
-
-let activeScenario = 1;
-let running = false;
-
-document.querySelectorAll('.demo-btn').forEach(b => {
-  b.addEventListener('click', () => {
-    if (running) return;
-    document.querySelectorAll('.demo-btn').forEach(x => x.classList.remove('active'));
-    b.classList.add('active');
-    activeScenario = parseInt(b.dataset.scenario);
-    document.getElementById('demoOutput').innerHTML =
-      `<div class="demo-line" style="color:var(--fg-3)">// Scenario: ${scenarios[activeScenario].label}</div><div class="demo-line" style="color:var(--fg-3)">// Press Run to start the interposer check</div>`;
-    document.getElementById('latencyNum').textContent = '—';
-  });
-});
-
-document.getElementById('runBtn').addEventListener('click', () => {
-  if (running) return;
-  running = true;
-  const out = document.getElementById('demoOutput');
-  const s = scenarios[activeScenario];
-  out.innerHTML = '';
-  document.getElementById('latencyNum').textContent = '—';
-  s.steps.forEach(({ t, cls, text }) => {
-    setTimeout(() => {
-      if (!text) { out.innerHTML += '<div class="demo-line">&nbsp;</div>'; return; }
-      const div = document.createElement('div');
-      div.className = 'demo-line' + (cls ? ' ' + cls : '');
-      div.textContent = text;
-      out.appendChild(div);
-      out.scrollTop = out.scrollHeight;
-    }, t);
-  });
-  const lastT = Math.max(...s.steps.map(x => x.t));
-  setTimeout(() => {
-    document.getElementById('latencyNum').textContent = s.latency.toFixed(1);
-    running = false;
-  }, lastT + 40);
-});
 </script>
