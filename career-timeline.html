@@ -1,0 +1,422 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Prajakta Remulkar — Career Timeline</title>
+<meta name="description" content="What Prajakta (Praj) Remulkar shipped across Microsoft, Velvet Protocol, Verizon Media / Yahoo, and Ericsson.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;1,9..40,400&display=swap">
+<style>
+:root {
+  --bg:       #07090F;
+  --bg-s:     #0C1018;
+  --bg-e:     #111621;
+  --border:   #1A2235;
+  --fg:       #DDE3EE;
+  --fg-2:     #7A8BA8;
+  --fg-3:     #394C66;
+  --accent:   #00C4E8;
+  --accent-dim: rgba(0,196,232,.10);
+  --good:     #22C55E;
+  --warn:     #F59E0B;
+  --purple:   #A78BFA;
+  --purple-dim: rgba(167,139,250,.10);
+  --font-d: 'Space Grotesk', system-ui, sans-serif;
+  --font-b: 'DM Sans', system-ui, sans-serif;
+  --r: 10px;
+  color-scheme: dark;
+}
+@media (prefers-color-scheme: light) {
+  :root:not([data-theme="dark"]) {
+    --bg: #F5F7FA; --bg-s: #fff; --bg-e: #EEF1F7;
+    --border: #D5DCE8; --fg: #111827; --fg-2: #4B5A72; --fg-3: #A0ACBE;
+    --accent: #0098BF; --accent-dim: rgba(0,152,191,.08);
+    --purple-dim: rgba(139,92,246,.08);
+    color-scheme: light;
+  }
+}
+*,*::before,*::after { box-sizing: border-box; margin: 0; padding: 0 }
+body {
+  background: var(--bg); color: var(--fg);
+  font-family: var(--font-b); font-size: 15px; line-height: 1.65;
+  -webkit-font-smoothing: antialiased;
+  padding-left: max(16px, env(safe-area-inset-left,0px));
+  padding-right: max(16px, env(safe-area-inset-right,0px));
+}
+a { color: inherit; text-decoration: none }
+
+/* NAV */
+.nav {
+  position: sticky; top: 0; z-index: 50;
+  backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px);
+  background: rgba(7,9,15,.80); border-bottom: 1px solid var(--border);
+  display: flex; align-items: center; justify-content: space-between;
+  height: 56px;
+  padding-left: max(24px, env(safe-area-inset-left,0px));
+  padding-right: max(24px, env(safe-area-inset-right,0px));
+}
+.nav-logo {
+  font-family: var(--font-d); font-weight: 700; font-size: 15px;
+  letter-spacing: -.01em; color: var(--fg); display: flex; align-items: center; gap: 10px;
+}
+.nav-mark {
+  width: 30px; height: 30px; border-radius: 7px;
+  background: var(--accent); color: #07090F;
+  font-size: 12px; font-weight: 800; display: grid; place-items: center;
+}
+.nav-back {
+  font-family: var(--font-d); font-size: 13px; font-weight: 500;
+  color: var(--fg-2); display: flex; align-items: center; gap: 6px;
+  transition: color .2s;
+}
+.nav-back:hover { color: var(--accent) }
+
+/* HEADER */
+.header {
+  max-width: 760px; margin: 0 auto;
+  padding: 64px 0 48px;
+}
+.header-eyebrow {
+  font-family: var(--font-d); font-size: 11px; font-weight: 600;
+  letter-spacing: .12em; text-transform: uppercase;
+  color: var(--accent); margin-bottom: 14px;
+}
+.header-name {
+  font-family: var(--font-d); font-size: clamp(32px, 5vw, 52px);
+  font-weight: 700; line-height: 1.08; letter-spacing: -.03em;
+  margin-bottom: 10px; color: var(--fg);
+}
+.header-name .accent { color: var(--accent) }
+.header-sub {
+  font-size: 15px; color: var(--fg-2); line-height: 1.6; max-width: 520px;
+}
+
+/* TIMELINE WRAPPER */
+.timeline-wrap {
+  max-width: 760px; margin: 0 auto;
+  padding-bottom: 80px;
+}
+
+/* SECTION LABEL */
+.tl-section {
+  display: flex; align-items: center; gap: 12px;
+  margin-bottom: 8px; margin-top: 48px;
+}
+.tl-section-label {
+  font-family: var(--font-d); font-size: 10px; font-weight: 700;
+  letter-spacing: .14em; text-transform: uppercase; color: var(--fg-3);
+}
+.tl-section-line {
+  flex: 1; height: 1px; background: var(--border);
+}
+
+/* TIMELINE ROW */
+.tl-row {
+  display: grid;
+  grid-template-columns: 48px 1fr;
+  gap: 0 20px;
+  position: relative;
+  margin-bottom: 2px;
+}
+
+/* LEFT COLUMN: dot + line */
+.tl-left {
+  display: flex; flex-direction: column; align-items: center;
+}
+.tl-dot-wrap {
+  width: 48px; height: 48px;
+  display: grid; place-items: center; flex-shrink: 0;
+  position: relative; z-index: 1;
+}
+.tl-dot {
+  width: 48px; height: 48px; border-radius: 12px;
+  display: grid; place-items: center;
+  font-family: var(--font-d); font-size: 13px; font-weight: 800;
+  letter-spacing: -.01em; border: 2px solid;
+  flex-shrink: 0;
+}
+.tl-dot.current {
+  background: var(--accent-dim); border-color: var(--accent);
+  color: var(--accent);
+}
+.tl-dot.past {
+  background: var(--bg-e); border-color: var(--border);
+  color: var(--fg-2);
+}
+.tl-dot.edu {
+  background: var(--purple-dim); border-color: var(--purple);
+  color: var(--purple);
+}
+.tl-line {
+  width: 2px; flex: 1; background: var(--border); min-height: 24px;
+}
+
+/* RIGHT COLUMN: content */
+.tl-content {
+  padding: 10px 0 32px;
+}
+.tl-meta {
+  font-family: var(--font-d); font-size: 11px; font-weight: 600;
+  letter-spacing: .07em; text-transform: uppercase;
+  color: var(--fg-3); margin-bottom: 6px;
+}
+.tl-title {
+  font-family: var(--font-d); font-size: 22px; font-weight: 700;
+  letter-spacing: -.02em; line-height: 1.15; margin-bottom: 4px; color: var(--fg);
+}
+.tl-company {
+  font-family: var(--font-d); font-size: 14px; font-weight: 500;
+  color: var(--fg-2); margin-bottom: 14px;
+}
+.tl-company .co-name { color: var(--fg); font-weight: 600 }
+.tl-company .sep { margin: 0 6px; color: var(--fg-3) }
+
+/* Shipped items */
+.tl-shipped {
+  display: flex; flex-direction: column; gap: 8px;
+}
+.tl-item {
+  display: flex; align-items: flex-start; gap: 10px;
+  font-size: 13.5px; color: var(--fg-2); line-height: 1.6;
+  font-style: italic;
+}
+.tl-item-dot {
+  width: 5px; height: 5px; border-radius: 50%;
+  flex-shrink: 0; margin-top: 9px;
+}
+.current .tl-item-dot, .tl-row:has(.current) .tl-item-dot { background: var(--accent) }
+.tl-item-dot.c { background: var(--accent) }
+.tl-item-dot.p { background: var(--fg-3) }
+.tl-item-dot.e { background: var(--purple) }
+
+/* Highlight pill */
+.tl-pill {
+  display: inline-flex; align-items: center; gap: 5px;
+  background: var(--accent-dim); border: 1px solid rgba(0,196,232,.2);
+  font-family: var(--font-d); font-size: 11px; font-weight: 600;
+  color: var(--accent); padding: 3px 9px; border-radius: 20px;
+  margin-top: 10px; white-space: nowrap; font-style: normal;
+}
+.tl-pill.warn {
+  background: rgba(245,158,11,.10); border-color: rgba(245,158,11,.2);
+  color: var(--warn);
+}
+
+.tl-pills { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 12px }
+
+/* EDU row (simpler) */
+.tl-edu .tl-title {
+  font-size: 17px;
+}
+.tl-edu .tl-content {
+  padding-bottom: 24px;
+}
+
+/* FOOTER */
+footer {
+  max-width: 760px; margin: 0 auto;
+  padding: 24px 0 32px;
+  border-top: 1px solid var(--border);
+  display: flex; align-items: center; justify-content: space-between;
+  flex-wrap: wrap; gap: 10px;
+  font-family: var(--font-d); font-size: 12px; color: var(--fg-3);
+}
+footer a { color: var(--accent) }
+
+/* RESPONSIVE */
+@media (max-width: 600px) {
+  .header { padding: 40px 0 32px }
+  .tl-title { font-size: 18px }
+  .tl-row { grid-template-columns: 36px 1fr; gap: 0 14px }
+  .tl-dot { width: 36px; height: 36px; border-radius: 9px; font-size: 11px }
+  .tl-dot-wrap { width: 36px; height: 36px }
+}
+</style>
+</head>
+<body>
+
+<nav class="nav">
+  <a href="index.html" class="nav-logo">
+    <div class="nav-mark">PR</div>
+    Prajakta Remulkar
+  </a>
+  <a href="index.html" class="nav-back">
+    <svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M9 2L4 7l5 5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    Back to site
+  </a>
+</nav>
+
+<div class="header">
+  <div class="header-eyebrow">Career Timeline · What Was Shipped</div>
+  <h1 class="header-name">Prajakta <span class="accent">(Praj)</span> S. Remulkar</h1>
+  <p class="header-sub">Principal AI PM · 15+ years shipping 0-to-1 developer platforms, agentic orchestration systems, and enterprise data infrastructure at global scale.</p>
+</div>
+
+<div class="timeline-wrap">
+
+  <!-- CURRENT -->
+  <div class="tl-section">
+    <div class="tl-section-label">Current</div>
+    <div class="tl-section-line"></div>
+  </div>
+
+  <!-- Microsoft -->
+  <div class="tl-row">
+    <div class="tl-left">
+      <div class="tl-dot-wrap">
+        <div class="tl-dot current">MS</div>
+      </div>
+      <div class="tl-line"></div>
+    </div>
+    <div class="tl-content">
+      <div class="tl-meta">2022 – Present · Bay Area, CA</div>
+      <div class="tl-title">Principal Product Manager, Copilot, Agents &amp; Platforms</div>
+      <div class="tl-company"><span class="co-name">Microsoft</span></div>
+      <div class="tl-shipped">
+        <div class="tl-item"><div class="tl-item-dot c"></div>Built 0-to-1 vision and launch of Copilot agentic flows across sales and developer ecosystems — transforming complex multi-step workflows into automated, single-turn execution engines.</div>
+        <div class="tl-item"><div class="tl-item-dot c"></div>Architected the core API-driven headless agent orchestration engine, evolving Copilot from a chat assistant into an extensible platform coordinating Microsoft Graph, enterprise telemetry, and 3rd-party plugins.</div>
+        <div class="tl-item"><div class="tl-item-dot c"></div>Designed end-to-end usage-based billing telemetry and consumption insights across WorkIQ, Cowork, GitHub, and OneCopilot App — establishing granular unit-economic visibility and agent execution cost tracing.</div>
+        <div class="tl-item"><div class="tl-item-dot c"></div>Evaluation-driven orchestration with model scoring, retrieval, and state transitions — mitigated latency and hallucinations. Developer adoption telemetry featured in Satya Nadella's live CEO Keynote.</div>
+        <div class="tl-item"><div class="tl-item-dot c"></div>Championed Model Context Protocol (MCP) standards and schema-locked client/server interfaces to enable seamless cross-platform tool calling, zero-trust context sharing, and standardized 3rd-party developer integrations.</div>
+        <div class="tl-item"><div class="tl-item-dot c"></div>Spearheaded citation relevance and grounding telemetry — evaluation frameworks auditing top-k cited sources against user queries, eliminating hallucination risk across enterprise search workflows.</div>
+      </div>
+      <div class="tl-pills">
+        <span class="tl-pill">+60% Workflow Accuracy</span>
+        <span class="tl-pill">+25% Task Completion</span>
+        <span class="tl-pill warn">Satya Nadella Keynote Feature</span>
+        <span class="tl-pill">MCP Standards</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Velvet Protocol -->
+  <div class="tl-row">
+    <div class="tl-left">
+      <div class="tl-dot-wrap">
+        <div class="tl-dot current">VP</div>
+      </div>
+      <div class="tl-line"></div>
+    </div>
+    <div class="tl-content">
+      <div class="tl-meta">2026 – Present · Bay Area, CA</div>
+      <div class="tl-title">Founder &amp; AI Product Architect</div>
+      <div class="tl-company"><span class="co-name">Velvet Protocol</span></div>
+      <div class="tl-shipped">
+        <div class="tl-item"><div class="tl-item-dot c"></div>Architected an open-source executive control plane and sub-10ms interposer proxy for autonomous agents — establishing deterministic governance and execution loops between models and APIs/actuators.</div>
+        <div class="tl-item"><div class="tl-item-dot c"></div>Built multi-agent orchestration frameworks with Model Context Protocol (MCP), enabling zero-trust governance and secure state transitions across enterprise AI systems.</div>
+        <div class="tl-item"><div class="tl-item-dot c"></div>Designed schema locks, gold-standard eval pipelines, and pre-mortem analysis frameworks to ensure schema stability, safe tool calling, and high-throughput execution across multi-agent systems.</div>
+      </div>
+      <div class="tl-pills">
+        <span class="tl-pill">&lt;10ms Interposer Latency</span>
+        <span class="tl-pill">Open Source</span>
+        <span class="tl-pill">Zero Judge-LLM Overhead</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- PAST -->
+  <div class="tl-section">
+    <div class="tl-section-label">Past</div>
+    <div class="tl-section-line"></div>
+  </div>
+
+  <!-- Verizon Media / Yahoo -->
+  <div class="tl-row">
+    <div class="tl-left">
+      <div class="tl-dot-wrap">
+        <div class="tl-dot past">VZ</div>
+      </div>
+      <div class="tl-line"></div>
+    </div>
+    <div class="tl-content">
+      <div class="tl-meta">2015 – 2022 · Bay Area, CA</div>
+      <div class="tl-title">Principal Product Manager, Enterprise Growth</div>
+      <div class="tl-company"><span class="co-name">Verizon Media / Yahoo</span></div>
+      <div class="tl-shipped">
+        <div class="tl-item"><div class="tl-item-dot p"></div>Spearheaded the 0-to-1 build and launch of an enterprise location-intelligence platform — defined commercialization strategy, API integration standards, and deal pipelines to secure inaugural Fortune 500 customers.</div>
+        <div class="tl-item"><div class="tl-item-dot p"></div>Engaged C-level enterprise stakeholders and partnered with technical teams to position data analytics platforms and scale commercial deal pipelines.</div>
+      </div>
+      <div class="tl-pills">
+        <span class="tl-pill" style="background:var(--bg-e);border-color:var(--border);color:var(--fg-2)">0-to-1 Platform</span>
+        <span class="tl-pill" style="background:var(--bg-e);border-color:var(--border);color:var(--fg-2)">Fortune 500 Customers</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Ericsson -->
+  <div class="tl-row">
+    <div class="tl-left">
+      <div class="tl-dot-wrap">
+        <div class="tl-dot past">ER</div>
+      </div>
+      <div class="tl-line"></div>
+    </div>
+    <div class="tl-content">
+      <div class="tl-meta">2006 – 2015 · Global</div>
+      <div class="tl-title">Senior Product &amp; Solutions Manager</div>
+      <div class="tl-company"><span class="co-name">Ericsson</span></div>
+      <div class="tl-shipped">
+        <div class="tl-item"><div class="tl-item-dot p"></div>Directed a global cross-functional product and engineering team of 36 across 4 countries to build and scale big data analytics platforms generating &gt;$5M ARR.</div>
+        <div class="tl-item"><div class="tl-item-dot p"></div>Presented core platform architecture at MWC and CES.</div>
+      </div>
+      <div class="tl-pills">
+        <span class="tl-pill" style="background:var(--bg-e);border-color:var(--border);color:var(--fg-2)">&gt;$5M ARR</span>
+        <span class="tl-pill" style="background:var(--bg-e);border-color:var(--border);color:var(--fg-2)">36-Person Global Team</span>
+        <span class="tl-pill" style="background:var(--bg-e);border-color:var(--border);color:var(--fg-2)">MWC · CES</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- EDUCATION -->
+  <div class="tl-section">
+    <div class="tl-section-label">Education</div>
+    <div class="tl-section-line"></div>
+  </div>
+
+  <div class="tl-row tl-edu">
+    <div class="tl-left">
+      <div class="tl-dot-wrap">
+        <div class="tl-dot edu">DU</div>
+      </div>
+      <div class="tl-line"></div>
+    </div>
+    <div class="tl-content">
+      <div class="tl-title">MBA, Marketing &amp; Strategy</div>
+      <div class="tl-company"><span class="co-name">Duke University</span><span class="sep">·</span>The Fuqua School of Business</div>
+    </div>
+  </div>
+
+  <div class="tl-row tl-edu">
+    <div class="tl-left">
+      <div class="tl-dot-wrap">
+        <div class="tl-dot edu">UT</div>
+      </div>
+      <div class="tl-line"></div>
+    </div>
+    <div class="tl-content">
+      <div class="tl-title">MS, Electrical Engineering</div>
+      <div class="tl-company"><span class="co-name">University of Texas</span><span class="sep">·</span>Arlington</div>
+    </div>
+  </div>
+
+  <div class="tl-row tl-edu">
+    <div class="tl-left">
+      <div class="tl-dot-wrap">
+        <div class="tl-dot edu">UM</div>
+      </div>
+    </div>
+    <div class="tl-content">
+      <div class="tl-title">BE, Electronics &amp; Telecommunications</div>
+      <div class="tl-company"><span class="co-name">University of Mumbai</span></div>
+    </div>
+  </div>
+
+</div><!-- /timeline-wrap -->
+
+<footer>
+  <span>© 2026 Prajakta S. Remulkar · Bay Area, California</span>
+  <a href="index.html">← Back to prajremulkar.github.io</a>
+</footer>
+
+</body>
+</html>
