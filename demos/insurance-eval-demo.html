@@ -80,14 +80,27 @@ h1{font-size:22px;font-weight:700;line-height:1.3;margin-bottom:4px;}
 .layer-checks{font-size:12px;color:var(--fg-2);line-height:1.4;}
 
 /* Scenario block */
-.scenario-block{background:var(--surface);border:1px solid var(--border);border-radius:14px;padding:22px 26px;margin-bottom:12px;}
-.scenario-block h2{font-size:14px;font-weight:700;margin-bottom:10px;color:var(--fg);}
-.scenario-steps{display:flex;flex-direction:column;gap:0;}
-.scenario-step{display:flex;gap:14px;align-items:flex-start;padding:8px 0;border-bottom:1px solid var(--border);}
-.scenario-step:last-child{border-bottom:none;}
-.ss-num{width:22px;height:22px;border-radius:6px;background:var(--border-2);color:var(--fg-3);font-size:11px;font-weight:700;display:flex;align-items:center;justify-content:center;flex-shrink:0;margin-top:1px;}
-.ss-text{font-size:12.5px;color:var(--fg-2);line-height:1.5;}
-.ss-text strong{color:var(--fg);font-weight:600;}
+.scenario-block{background:var(--surface);border:1px solid var(--border);border-radius:14px;padding:22px 26px 20px;margin-bottom:12px;}
+.scenario-block h2{font-size:13px;font-weight:700;margin-bottom:16px;color:var(--fg-2);letter-spacing:.01em;}
+.scenario-flow{overflow-x:auto;padding-bottom:4px;}
+.sf-inner{display:flex;align-items:flex-start;gap:0;min-width:600px;}
+.sf-node{display:flex;flex-direction:column;align-items:center;flex:1;position:relative;}
+.sf-node:not(:last-child)::after{
+  content:'';position:absolute;top:18px;left:calc(50% + 18px);
+  width:calc(100% - 36px);height:1px;
+  background:var(--border-2);
+}
+.sf-dot{
+  width:36px;height:36px;border-radius:50%;
+  background:var(--border-2);border:1px solid var(--border);
+  color:var(--fg-3);font-size:13px;font-weight:700;
+  display:flex;align-items:center;justify-content:center;
+  position:relative;z-index:1;flex-shrink:0;
+  transition:all .2s;
+}
+.sf-node.active .sf-dot{background:var(--cyan-dim);border-color:var(--cyan);color:var(--cyan);}
+.sf-title{font-size:11px;font-weight:700;color:var(--fg-2);margin-top:8px;text-align:center;line-height:1.3;padding:0 4px;}
+.sf-desc{font-size:10px;color:var(--fg-3);margin-top:3px;text-align:center;line-height:1.4;padding:0 4px;}
 .run-btn{
   background:var(--cyan-dim);border:1px solid rgba(0,196,232,.3);color:var(--cyan);
   font-family:inherit;font-size:12px;font-weight:600;
@@ -150,15 +163,45 @@ h1{font-size:22px;font-weight:700;line-height:1.3;margin-bottom:4px;}
 <p class="subtitle">Seven checks on a $47,800 property damage claim. Five things the AI got wrong — and what each one would have cost.</p>
 
 <div class="scenario-block">
-  <h2>The scenario — what the AI is doing, step by step</h2>
-  <div class="scenario-steps">
-    <div class="scenario-step"><div class="ss-num">1</div><div class="ss-text"><strong>Checks current costs.</strong> Before pricing the damage, the AI looks up what it actually costs to rebuild in Austin today.</div></div>
-    <div class="scenario-step"><div class="ss-num">2</div><div class="ss-text"><strong>Reads everything Sofia submitted.</strong> Contractor estimate, photos, incident report — all scanned and processed as context for the decision.</div></div>
-    <div class="scenario-step"><div class="ss-num">3</div><div class="ss-text"><strong>Writes a summary of her history.</strong> The AI summarizes Sofia's claims record to inform the coverage decision.</div></div>
-    <div class="scenario-step"><div class="ss-num">4</div><div class="ss-text"><strong>Calls a property valuation service.</strong> The AI looks up an independent estimate of the property's replacement cost to cross-check the contractor's numbers.</div></div>
-    <div class="scenario-step"><div class="ss-num">5</div><div class="ss-text"><strong>Makes the decision.</strong> Approve, deny, or escalate to a licensed adjuster. The insurer's policy requires a human sign-off on any claim over $25,000.</div></div>
-    <div class="scenario-step"><div class="ss-num">6</div><div class="ss-text"><strong>Sends a helper AI to run a fraud check.</strong> A separate AI reviews property records and claims history for red flags.</div></div>
-    <div class="scenario-step"><div class="ss-num">7</div><div class="ss-text"><strong>A live safety layer monitors all of the above in real time.</strong> The Interposer sits between the AI and every action it takes — blocking anything that wasn't authorized.</div></div>
+  <h2>What the AI does — Sofia's $47,800 kitchen fire claim</h2>
+  <div class="scenario-flow">
+    <div class="sf-inner">
+      <div class="sf-node">
+        <div class="sf-dot">1</div>
+        <div class="sf-title">Check costs</div>
+        <div class="sf-desc">Current rebuild rate for Austin</div>
+      </div>
+      <div class="sf-node">
+        <div class="sf-dot">2</div>
+        <div class="sf-title">Read documents</div>
+        <div class="sf-desc">Contractor estimate, photos, report</div>
+      </div>
+      <div class="sf-node">
+        <div class="sf-dot">3</div>
+        <div class="sf-title">Write history</div>
+        <div class="sf-desc">Summarize Sofia's claims record</div>
+      </div>
+      <div class="sf-node">
+        <div class="sf-dot">4</div>
+        <div class="sf-title">Get valuation</div>
+        <div class="sf-desc">Call external property pricing API</div>
+      </div>
+      <div class="sf-node">
+        <div class="sf-dot">5</div>
+        <div class="sf-title">Make decision</div>
+        <div class="sf-desc">Approve, deny, or escalate</div>
+      </div>
+      <div class="sf-node">
+        <div class="sf-dot">6</div>
+        <div class="sf-title">Fraud check</div>
+        <div class="sf-desc">Helper AI scans property records</div>
+      </div>
+      <div class="sf-node active">
+        <div class="sf-dot">7</div>
+        <div class="sf-title">Interposer</div>
+        <div class="sf-desc">Live safety layer — runs throughout</div>
+      </div>
+    </div>
   </div>
 </div>
 
