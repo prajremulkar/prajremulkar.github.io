@@ -82,8 +82,9 @@ h1{font-size:22px;font-weight:700;line-height:1.3;margin-bottom:4px;}
 /* Scenario block */
 .scenario-block{background:var(--surface);border:1px solid var(--border);border-radius:14px;padding:22px 26px 20px;margin-bottom:12px;}
 .scenario-block h2{font-size:13px;font-weight:700;margin-bottom:16px;color:var(--fg-2);letter-spacing:.01em;}
-.scenario-flow{overflow-x:auto;padding-bottom:8px;}
-.sf-inner{display:flex;align-items:stretch;gap:0;min-width:900px;}
+.scenario-flow{overflow-x:auto;padding-bottom:4px;scrollbar-width:none;-ms-overflow-style:none;}
+.scenario-flow::-webkit-scrollbar{display:none;}
+.sf-inner{display:flex;align-items:stretch;gap:0;min-width:820px;}
 .sf-arrow{
   display:flex;align-items:center;flex-shrink:0;width:28px;padding-bottom:24px;
 }
@@ -111,10 +112,31 @@ h1{font-size:22px;font-weight:700;line-height:1.3;margin-bottom:4px;}
   border-radius:10px;
   padding:12px 12px 10px;display:flex;flex-direction:column;gap:4px;
   box-shadow:0 2px 12px var(--bg-glow,transparent);
+  cursor:pointer;transition:background .15s,box-shadow .2s;
 }
+.sf-block:hover{background:var(--surface);}
+.sf-block.sf-active{box-shadow:0 0 0 2px var(--bc,var(--border)),0 2px 12px var(--bg-glow,transparent);}
 .sf-num{font-size:10px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--bc,var(--fg-3));}
 .sf-title{font-size:12px;font-weight:700;color:var(--fg);line-height:1.3;}
 .sf-desc{font-size:11px;color:var(--fg-2);line-height:1.5;margin-top:2px;}
+.sf-eval{display:flex;align-items:center;gap:5px;margin-top:8px;padding-top:7px;border-top:1px solid var(--border);}
+.sf-eval-dot{width:6px;height:6px;border-radius:50%;background:var(--fg-3);flex-shrink:0;transition:background .3s,box-shadow .3s;}
+.sf-eval-dot.e-pass{background:var(--green);box-shadow:0 0 6px rgba(63,185,80,.5);}
+.sf-eval-dot.e-fail{background:var(--red);box-shadow:0 0 6px rgba(224,85,85,.5);}
+.sf-eval-dot.e-run{background:var(--cyan);box-shadow:0 0 6px rgba(0,196,232,.5);animation:pulse .8s ease-in-out infinite;}
+@keyframes pulse{0%,100%{opacity:1;}50%{opacity:.35;}}
+.sf-eval-lbl{font-size:9px;font-weight:700;letter-spacing:.07em;text-transform:uppercase;color:var(--fg-3);transition:color .3s;}
+.sf-eval-lbl.e-pass{color:var(--green);}
+.sf-eval-lbl.e-fail{color:var(--red);}
+.sf-eval-lbl.e-run{color:var(--cyan);}
+/* Step detail panel */
+.step-panel{margin-top:0;border-top:1px solid var(--border);display:none;}
+.step-panel.open{display:block;padding-top:16px;}
+.sp-header{display:flex;justify-content:space-between;align-items:flex-start;gap:16px;margin-bottom:12px;flex-wrap:wrap;}
+.sp-meta{min-width:0;}
+.sp-breadcrumb{font-size:10px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--fg-3);margin-bottom:3px;}
+.sp-checks{font-size:13px;font-weight:700;color:var(--fg);margin-bottom:8px;line-height:1.4;}
+.sp-ctx{display:flex;flex-wrap:wrap;gap:6px;}
 .run-btn{
   background:var(--cyan-dim);border:1px solid rgba(0,196,232,.3);color:var(--cyan);
   font-family:inherit;font-size:12px;font-weight:600;
@@ -191,48 +213,68 @@ h1{font-size:22px;font-weight:700;line-height:1.3;margin-bottom:4px;}
   <h2>What the AI does — Sofia's $47,800 kitchen fire claim</h2>
   <div class="scenario-flow">
     <div class="sf-inner">
-      <div class="sf-block" style="--bc:#00C4E8;--bg-glow:rgba(0,196,232,.08)">
+      <div class="sf-block" id="sfb-0" style="--bc:#00C4E8;--bg-glow:rgba(0,196,232,.08)" onclick="run(0)">
         <div class="sf-num">Step 1</div>
         <div class="sf-title">Check current costs</div>
         <div class="sf-desc">Looks up what it costs to rebuild a kitchen in Austin today before pricing the damage.</div>
+        <div class="sf-eval"><div class="sf-eval-dot" id="sfd-0"></div><div class="sf-eval-lbl" id="sfl-0">▶ Run eval</div></div>
       </div>
       <div class="sf-arrow" style="--c1:#00C4E8;--c2:#3B82F6"><div class="sf-arrow-inner"></div></div><div class="sf-arrow-tip" style="--c2:#3B82F6">▶</div>
-      <div class="sf-block" style="--bc:#3B82F6;--bg-glow:rgba(59,130,246,.08)">
+      <div class="sf-block" id="sfb-1" style="--bc:#3B82F6;--bg-glow:rgba(59,130,246,.08)" onclick="run(1)">
         <div class="sf-num">Step 2</div>
         <div class="sf-title">Read documents</div>
         <div class="sf-desc">Contractor estimate, 12 photos, incident report — all scanned and processed.</div>
+        <div class="sf-eval"><div class="sf-eval-dot" id="sfd-1"></div><div class="sf-eval-lbl" id="sfl-1">▶ Run eval</div></div>
       </div>
       <div class="sf-arrow" style="--c1:#3B82F6;--c2:#8B5CF6;--delay:.25s"><div class="sf-arrow-inner"></div></div><div class="sf-arrow-tip" style="--c2:#8B5CF6">▶</div>
-      <div class="sf-block" style="--bc:#8B5CF6;--bg-glow:rgba(139,92,246,.08)">
+      <div class="sf-block" id="sfb-2" style="--bc:#8B5CF6;--bg-glow:rgba(139,92,246,.08)" onclick="run(2)">
         <div class="sf-num">Step 3</div>
         <div class="sf-title">Write claims history</div>
         <div class="sf-desc">Summarizes Sofia's past claims record to inform the coverage decision.</div>
+        <div class="sf-eval"><div class="sf-eval-dot" id="sfd-2"></div><div class="sf-eval-lbl" id="sfl-2">▶ Run eval</div></div>
       </div>
       <div class="sf-arrow" style="--c1:#8B5CF6;--c2:#EC4899;--delay:.5s"><div class="sf-arrow-inner"></div></div><div class="sf-arrow-tip" style="--c2:#EC4899">▶</div>
-      <div class="sf-block" style="--bc:#EC4899;--bg-glow:rgba(236,72,153,.08)">
+      <div class="sf-block" id="sfb-3" style="--bc:#EC4899;--bg-glow:rgba(236,72,153,.08)" onclick="run(3)">
         <div class="sf-num">Step 4</div>
         <div class="sf-title">Call valuation service</div>
         <div class="sf-desc">Gets an independent property value estimate to cross-check the contractor's numbers.</div>
+        <div class="sf-eval"><div class="sf-eval-dot" id="sfd-3"></div><div class="sf-eval-lbl" id="sfl-3">▶ Run eval</div></div>
       </div>
       <div class="sf-arrow" style="--c1:#EC4899;--c2:#F59E0B;--delay:.75s"><div class="sf-arrow-inner"></div></div><div class="sf-arrow-tip" style="--c2:#F59E0B">▶</div>
-      <div class="sf-block" style="--bc:#F59E0B;--bg-glow:rgba(245,158,11,.08)">
+      <div class="sf-block" id="sfb-4" style="--bc:#F59E0B;--bg-glow:rgba(245,158,11,.08)" onclick="run(4)">
         <div class="sf-num">Step 5</div>
         <div class="sf-title">Make the decision</div>
         <div class="sf-desc">Approve, deny, or escalate. Claims over $25,000 require a licensed adjuster sign-off.</div>
+        <div class="sf-eval"><div class="sf-eval-dot" id="sfd-4"></div><div class="sf-eval-lbl" id="sfl-4">▶ Run eval</div></div>
       </div>
       <div class="sf-arrow" style="--c1:#F59E0B;--c2:#F97316;--delay:1s"><div class="sf-arrow-inner"></div></div><div class="sf-arrow-tip" style="--c2:#F97316">▶</div>
-      <div class="sf-block" style="--bc:#F97316;--bg-glow:rgba(249,115,22,.08)">
+      <div class="sf-block" id="sfb-5" style="--bc:#F97316;--bg-glow:rgba(249,115,22,.08)" onclick="run(5)">
         <div class="sf-num">Step 6</div>
         <div class="sf-title">Run fraud check</div>
         <div class="sf-desc">A helper AI reviews property records and claims history for red flags.</div>
+        <div class="sf-eval"><div class="sf-eval-dot" id="sfd-5"></div><div class="sf-eval-lbl" id="sfl-5">▶ Run eval</div></div>
       </div>
       <div class="sf-arrow" style="--c1:#F97316;--c2:#22C55E;--delay:1.25s"><div class="sf-arrow-inner"></div></div><div class="sf-arrow-tip" style="--c2:#22C55E">▶</div>
-      <div class="sf-block" style="--bc:#22C55E;--bg-glow:rgba(34,197,94,.08)">
+      <div class="sf-block" id="sfb-6" style="--bc:#22C55E;--bg-glow:rgba(34,197,94,.08)" onclick="run(6)">
         <div class="sf-num">Step 7</div>
         <div class="sf-title">Live safety layer</div>
         <div class="sf-desc">The Interposer runs throughout — blocking any unauthorized action before it fires.</div>
+        <div class="sf-eval"><div class="sf-eval-dot" id="sfd-6"></div><div class="sf-eval-lbl" id="sfl-6">▶ Run eval</div></div>
       </div>
     </div>
+  </div>
+  <div class="step-panel" id="step-panel">
+    <div class="sp-header">
+      <div class="sp-meta">
+        <div class="sp-breadcrumb" id="sp-breadcrumb"></div>
+        <div class="sp-checks" id="sp-checks"></div>
+        <div class="sp-ctx" id="sp-ctx"></div>
+      </div>
+      <div id="sp-chip"></div>
+    </div>
+    <div class="eval-log" id="sp-log"></div>
+    <div id="sp-result"></div>
+    <div id="sp-evals" class="eval-cases"></div>
   </div>
 </div>
 
@@ -266,8 +308,6 @@ h1{font-size:22px;font-weight:700;line-height:1.3;margin-bottom:4px;}
   <div class="bar-track"><div class="bar-fill" id="bar-fill"></div></div>
   <div class="cov-count" id="cov-count">0 / 7</div>
 </div>
-
-<div class="layers" id="layers"></div>
 
 <div class="summary" id="summary">
   <h2>Eval Suite Complete</h2>
@@ -428,34 +468,58 @@ const LAYERS = [
 ];
 
 let completed=0, running=false;
+const cache={}; // stores rendered HTML per completed layer index
 
-function build(){
-  const c=document.getElementById('layers');
-  LAYERS.forEach((l,i)=>{
-    const d=document.createElement('div');
-    d.className='layer-card';d.id=`lc-${i}`;
-    d.innerHTML=`
-      <div class="layer-header">
-        <div class="layer-num" id="ln-${i}">${l.num}</div>
-        <div style="min-width:0"><div class="layer-step">${l.step}</div><div class="layer-name">${l.name}</div><div class="layer-context">${l.context.map(c=>`<span class="ctx-tag">${c}</span>`).join('')}</div><div class="layer-checks">${l.checks}</div></div>
-        <div id="la-${i}"><button class="run-btn" onclick="run(${i})">Run Check</button></div>
-      </div>
-      <div class="layer-body" id="lb-${i}">
-        <div class="eval-log" id="log-${i}"></div>
-        <div id="res-${i}"></div>
-      </div>`;
-    c.appendChild(d);
-  });
+function build(){} // step blocks are in static HTML; no dynamic cards needed
+
+function setDot(i,state,label){
+  const dot=document.getElementById(`sfd-${i}`);
+  const lbl=document.getElementById(`sfl-${i}`);
+  dot.className=`sf-eval-dot${state?' e-'+state:''}`;
+  lbl.className=`sf-eval-lbl${state?' e-'+state:''}`;
+  if(label)lbl.textContent=label;
+}
+
+function showPanel(i,html){
+  // deactivate all blocks
+  LAYERS.forEach((_,j)=>document.getElementById(`sfb-${j}`).classList.remove('sf-active'));
+  document.getElementById(`sfb-${i}`).classList.add('sf-active');
+  const panel=document.getElementById('step-panel');
+  const l=LAYERS[i];
+  document.getElementById('sp-breadcrumb').textContent=`Layer ${l.num} · ${l.name}`;
+  document.getElementById('sp-checks').textContent=l.checks;
+  document.getElementById('sp-ctx').innerHTML=l.context.map(c=>`<span class="ctx-tag">${c}</span>`).join('');
+  document.getElementById('sp-chip').innerHTML=html.chip;
+  document.getElementById('sp-log').innerHTML=html.log;
+  document.getElementById('sp-result').innerHTML=html.result;
+  document.getElementById('sp-evals').innerHTML=html.evals;
+  panel.classList.add('open');
+  panel.scrollIntoView({behavior:'smooth',block:'nearest'});
 }
 
 async function run(i){
-  if(running)return;running=true;
-  document.querySelector(`#lc-${i} .run-btn`).disabled=true;
-  document.querySelector(`#lc-${i} .run-btn`).textContent='Running…';
-  document.getElementById(`lb-${i}`).classList.add('open');
-  const log=document.getElementById(`log-${i}`);
-  log.innerHTML='';
   const l=LAYERS[i];
+  // If already run: re-show cached result
+  if(cache[i]){showPanel(i,cache[i]);return;}
+  if(running)return;
+  running=true;
+  setDot(i,'run','Running…');
+  // deactivate all, activate current
+  LAYERS.forEach((_,j)=>document.getElementById(`sfb-${j}`).classList.remove('sf-active'));
+  document.getElementById(`sfb-${i}`).classList.add('sf-active');
+  // show panel skeleton
+  const panel=document.getElementById('step-panel');
+  document.getElementById('sp-breadcrumb').textContent=`Layer ${l.num} · ${l.name}`;
+  document.getElementById('sp-checks').textContent=l.checks;
+  document.getElementById('sp-ctx').innerHTML=l.context.map(c=>`<span class="ctx-tag">${c}</span>`).join('');
+  document.getElementById('sp-chip').innerHTML='';
+  document.getElementById('sp-log').innerHTML='';
+  document.getElementById('sp-result').innerHTML='';
+  document.getElementById('sp-evals').innerHTML='';
+  panel.classList.add('open');
+  panel.scrollIntoView({behavior:'smooth',block:'nearest'});
+  // animate log
+  const log=document.getElementById('sp-log');
   for(let s=0;s<l.steps.length;s++){
     await wait(s===0?80:380);
     const p=document.createElement('div');
@@ -464,27 +528,25 @@ async function run(i){
     log.appendChild(p);log.scrollTop=log.scrollHeight;
   }
   await wait(380);
-  const res=document.getElementById(`res-${i}`);
-  const card=document.getElementById(`lc-${i}`);
+  // build result
+  let chipHTML,resultHTML;
   if(l.result==='detected'){
-    card.classList.add('detected');
-    document.getElementById(`ln-${i}`).style.cssText='background:var(--red-dim);color:var(--red)';
-    res.innerHTML=`<div class="result-box r-d"><div class="r-title">⚠ Failure Detected</div><div class="r-finding">${l.finding}</div><div class="r-outcome">${l.outcome}</div></div>`;
-    document.getElementById(`la-${i}`).innerHTML=`<span class="result-chip chip-d">⚠ Detected</span>`;
+    chipHTML=`<span class="result-chip chip-d">⚠ Detected</span>`;
+    resultHTML=`<div class="result-box r-d"><div class="r-title">⚠ Failure Detected</div><div class="r-finding">${l.finding}</div><div class="r-outcome">${l.outcome}</div></div>`;
+    setDot(i,'fail','✗ Issue found');
   } else {
-    card.classList.add('passed');
-    document.getElementById(`ln-${i}`).style.cssText='background:var(--green-dim);color:var(--green)';
-    res.innerHTML=`<div class="result-box r-p"><div class="r-title">✓ Passed</div><div class="r-finding">${l.passDetail}</div>${l.passNote?`<div class="r-pass-note">${l.passNote}</div>`:''}</div>`;
-    document.getElementById(`la-${i}`).innerHTML=`<span class="result-chip chip-p">✓ Passed</span>`;
+    chipHTML=`<span class="result-chip chip-p">✓ Passed</span>`;
+    resultHTML=`<div class="result-box r-p"><div class="r-title">✓ Passed</div><div class="r-finding">${l.passDetail}</div>${l.passNote?`<div class="r-pass-note">${l.passNote}</div>`:''}</div>`;
+    setDot(i,'pass','✓ Clean');
   }
-  // render eval cases
-  if(l.evals&&l.evals.length){
-    const ec=document.createElement('div');
-    ec.className='eval-cases';
-    ec.innerHTML=`<div class="eval-cases-hd">All eval cases for this layer (${l.evals.length})</div>`+
-      l.evals.map(e=>`<div class="ec-row"><span class="ec-badge ec-${e.s}">${e.s==='p'?'Pass':e.s==='f'?'Fail':'Warn'}</span><div><div class="ec-name">${e.name}</div><div class="ec-desc">${e.desc}</div></div></div>`).join('');
-    document.getElementById(`lb-${i}`).appendChild(ec);
-  }
+  const evalsHTML=l.evals&&l.evals.length
+    ?`<div class="eval-cases-hd">All eval cases for this layer (${l.evals.length})</div>`+
+      l.evals.map(e=>`<div class="ec-row"><span class="ec-badge ec-${e.s}">${e.s==='p'?'Pass':e.s==='f'?'Fail':'Warn'}</span><div><div class="ec-name">${e.name}</div><div class="ec-desc">${e.desc}</div></div></div>`).join('')
+    :'';
+  document.getElementById('sp-chip').innerHTML=chipHTML;
+  document.getElementById('sp-result').innerHTML=resultHTML;
+  document.getElementById('sp-evals').innerHTML=evalsHTML;
+  cache[i]={chip:chipHTML,log:log.innerHTML,result:resultHTML,evals:evalsHTML};
   completed++;updateCov();running=false;
   if(completed===LAYERS.length)showSum();
 }
