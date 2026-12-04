@@ -84,17 +84,36 @@ h1{font-size:22px;font-weight:700;line-height:1.3;margin-bottom:4px;}
 .scenario-block h2{font-size:13px;font-weight:700;margin-bottom:16px;color:var(--fg-2);letter-spacing:.01em;}
 .scenario-flow{overflow-x:auto;padding-bottom:8px;}
 .sf-inner{display:flex;align-items:stretch;gap:0;min-width:900px;}
-.sf-arrow{display:flex;align-items:center;flex-shrink:0;padding:0 4px;color:var(--fg-3);font-size:16px;padding-bottom:28px;}
+.sf-arrow{
+  display:flex;align-items:center;flex-shrink:0;width:28px;padding-bottom:24px;
+}
+.sf-arrow-inner{
+  position:relative;width:100%;height:2px;
+  background:linear-gradient(90deg,var(--c1),var(--c2));
+  overflow:hidden;
+}
+.sf-arrow-inner::after{
+  content:'';position:absolute;inset:0;
+  background:linear-gradient(90deg,transparent 0%,rgba(255,255,255,.7) 50%,transparent 100%);
+  animation:shine 1.8s linear infinite;
+  animation-delay:var(--delay,0s);
+}
+.sf-arrow-tip{
+  flex-shrink:0;font-size:11px;color:var(--c2);margin-left:-1px;padding-bottom:24px;
+  line-height:1;display:flex;align-items:center;
+}
+@keyframes shine{from{transform:translateX(-100%);}to{transform:translateX(200%);}}
 .sf-block{
   flex:1;min-width:110px;
-  background:var(--surface-2);border:1px solid var(--border);border-radius:10px;
+  background:var(--surface-2);
+  border:1px solid var(--bc,var(--border));
+  border-top:2.5px solid var(--bc,var(--border));
+  border-radius:10px;
   padding:12px 12px 10px;display:flex;flex-direction:column;gap:4px;
+  box-shadow:0 2px 12px var(--bg-glow,transparent);
 }
-.sf-block.active{border-color:var(--cyan);background:var(--cyan-dim);}
-.sf-num{font-size:10px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--fg-3);}
-.sf-block.active .sf-num{color:var(--cyan);}
+.sf-num{font-size:10px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--bc,var(--fg-3));}
 .sf-title{font-size:12px;font-weight:700;color:var(--fg);line-height:1.3;}
-.sf-block.active .sf-title{color:var(--cyan);}
 .sf-desc{font-size:11px;color:var(--fg-2);line-height:1.5;margin-top:2px;}
 .run-btn{
   background:var(--cyan-dim);border:1px solid rgba(0,196,232,.3);color:var(--cyan);
@@ -161,43 +180,43 @@ h1{font-size:22px;font-weight:700;line-height:1.3;margin-bottom:4px;}
   <h2>What the AI does — Sofia's $47,800 kitchen fire claim</h2>
   <div class="scenario-flow">
     <div class="sf-inner">
-      <div class="sf-block">
+      <div class="sf-block" style="--bc:#00C4E8;--bg-glow:rgba(0,196,232,.08)">
         <div class="sf-num">Step 1</div>
         <div class="sf-title">Check current costs</div>
         <div class="sf-desc">Looks up what it costs to rebuild a kitchen in Austin today before pricing the damage.</div>
       </div>
-      <div class="sf-arrow">→</div>
-      <div class="sf-block">
+      <div class="sf-arrow" style="--c1:#00C4E8;--c2:#3B82F6"><div class="sf-arrow-inner"></div></div><div class="sf-arrow-tip" style="--c2:#3B82F6">▶</div>
+      <div class="sf-block" style="--bc:#3B82F6;--bg-glow:rgba(59,130,246,.08)">
         <div class="sf-num">Step 2</div>
-        <div class="sf-title">Read submitted documents</div>
+        <div class="sf-title">Read documents</div>
         <div class="sf-desc">Contractor estimate, 12 photos, incident report — all scanned and processed.</div>
       </div>
-      <div class="sf-arrow">→</div>
-      <div class="sf-block">
+      <div class="sf-arrow" style="--c1:#3B82F6;--c2:#8B5CF6;--delay:.25s"><div class="sf-arrow-inner"></div></div><div class="sf-arrow-tip" style="--c2:#8B5CF6">▶</div>
+      <div class="sf-block" style="--bc:#8B5CF6;--bg-glow:rgba(139,92,246,.08)">
         <div class="sf-num">Step 3</div>
         <div class="sf-title">Write claims history</div>
         <div class="sf-desc">Summarizes Sofia's past claims record to inform the coverage decision.</div>
       </div>
-      <div class="sf-arrow">→</div>
-      <div class="sf-block">
+      <div class="sf-arrow" style="--c1:#8B5CF6;--c2:#EC4899;--delay:.5s"><div class="sf-arrow-inner"></div></div><div class="sf-arrow-tip" style="--c2:#EC4899">▶</div>
+      <div class="sf-block" style="--bc:#EC4899;--bg-glow:rgba(236,72,153,.08)">
         <div class="sf-num">Step 4</div>
         <div class="sf-title">Call valuation service</div>
         <div class="sf-desc">Gets an independent property value estimate to cross-check the contractor's numbers.</div>
       </div>
-      <div class="sf-arrow">→</div>
-      <div class="sf-block">
+      <div class="sf-arrow" style="--c1:#EC4899;--c2:#F59E0B;--delay:.75s"><div class="sf-arrow-inner"></div></div><div class="sf-arrow-tip" style="--c2:#F59E0B">▶</div>
+      <div class="sf-block" style="--bc:#F59E0B;--bg-glow:rgba(245,158,11,.08)">
         <div class="sf-num">Step 5</div>
         <div class="sf-title">Make the decision</div>
         <div class="sf-desc">Approve, deny, or escalate. Claims over $25,000 require a licensed adjuster sign-off.</div>
       </div>
-      <div class="sf-arrow">→</div>
-      <div class="sf-block">
+      <div class="sf-arrow" style="--c1:#F59E0B;--c2:#F97316;--delay:1s"><div class="sf-arrow-inner"></div></div><div class="sf-arrow-tip" style="--c2:#F97316">▶</div>
+      <div class="sf-block" style="--bc:#F97316;--bg-glow:rgba(249,115,22,.08)">
         <div class="sf-num">Step 6</div>
         <div class="sf-title">Run fraud check</div>
         <div class="sf-desc">A helper AI reviews property records and claims history for red flags.</div>
       </div>
-      <div class="sf-arrow">→</div>
-      <div class="sf-block active">
+      <div class="sf-arrow" style="--c1:#F97316;--c2:#22C55E;--delay:1.25s"><div class="sf-arrow-inner"></div></div><div class="sf-arrow-tip" style="--c2:#22C55E">▶</div>
+      <div class="sf-block" style="--bc:#22C55E;--bg-glow:rgba(34,197,94,.08)">
         <div class="sf-num">Step 7</div>
         <div class="sf-title">Live safety layer</div>
         <div class="sf-desc">The Interposer runs throughout — blocking any unauthorized action before it fires.</div>
